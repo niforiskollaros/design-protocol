@@ -520,7 +520,7 @@ NEXT STEPS
 {If design_system.path is set}
 → Run /dp:design_check to verify design-contract token coverage
 → When satisfied, run /dp:eng_review for code review
-→ Optional: run /dp:eng_review --rendered <local-preview-url> for a separate local screen review (name the state, primary action, and user goal)
+→ Optional: run /dp-eng_review --rendered <local-preview-url> for a separate local screen review (name the state, primary action, and user goal)
 → Then /dp:verify to complete workflow
 
 ═══════════════════════════════════════════════════════════════════════════════

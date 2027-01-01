@@ -1,6 +1,6 @@
 ---
 name: dp-eng_review
-description: Audit code for accessibility violations, component quality, and implementation consistency. Use after /dp:ux and /dp:ui for building — this skill reviews what's been built. Phase 4 of DP workflow. Trigger with "/dp:eng_review [file or component]" for a structured code review, or opt into a local rendered review with "/dp:eng_review --rendered <url>".
+description: Audit code for accessibility violations, component quality, and implementation consistency. Use after /dp:ux and /dp:ui for building — this skill reviews what's been built. Phase 4 of DP workflow. Trigger with "/dp:eng_review [file or component]" for a structured code review, or opt into a local rendered review with "/dp-eng_review --rendered <url>".
 ---
 
 # Design Engineer — Code Quality & Implementation Review
