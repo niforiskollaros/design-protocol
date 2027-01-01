@@ -242,17 +242,17 @@ test('config template in dp-start.md matches templates/config.json', () => {
 console.log('\n\x1b[36mInstaller Integration\x1b[0m');
 
 const os = require('os');
-const { execSync } = require('child_process');
+const { execFileSync } = require('child_process');
 
 test('install --global --auto copies skills, commands, and agents; uninstall removes them', () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dp-test-'));
   try {
     const env = { ...process.env, CLAUDE_CONFIG_DIR: tmpDir };
-    const run = (args) => execSync(`node ${path.join(ROOT, 'bin/install.js')} ${args}`, {
+    const run = (...args) => execFileSync(process.execPath, [path.join(ROOT, 'bin/install.js'), ...args], {
       env, encoding: 'utf8', stdio: 'pipe'
     });
 
-    run('--global --auto');
+    run('--global', '--auto');
 
     expectedSkills.forEach(skill => {
       assert.ok(fs.existsSync(path.join(tmpDir, 'skills', skill, 'SKILL.md')),
@@ -267,7 +267,7 @@ test('install --global --auto copies skills, commands, and agents; uninstall rem
         `Installed agent missing: ${agent}`);
     });
 
-    run('--global --uninstall');
+    run('--global', '--uninstall');
 
     expectedSkills.forEach(skill => {
       assert.ok(!fs.existsSync(path.join(tmpDir, 'skills', skill)),
