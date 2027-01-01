@@ -87,10 +87,14 @@ npx design-protocol@latest          # Or install latest directly
 | `/dp:ux` | UX principles — user flows, states, accessibility, cognitive foundations |
 | `/dp:color` | OKLCH palettes, shade ramps, contrast checking, color theory |
 | `/dp:ui` | Visual design — grids, tokens, aesthetic archetypes, B2B patterns, data viz |
-| `/dp:eng_review` | Code review — a11y, React patterns, spec alignment |
+| `/dp:eng_review` | Code review — a11y, React patterns, spec alignment; optional `--rendered <local-preview-url>` for an existing UI or polished preview |
 | `/dp:design_check` | Design-contract coverage — verify code resolves to your DESIGN.md tokens and principles |
 | `/dp:research` | Research planning — interviews, usability tests, synthesis |
 | `/dp:storytell` | Audience-tuned presentation outlines for design work (cross-phase) |
+
+For an existing UI or polished preview, run `/dp:eng_review --rendered <local-preview-url>` and name the UI state, primary action, and user goal. The route must already be running, unauthenticated, and on loopback. The pass checks two viewport sizes; unavailable captures or interactions are reported as not checked. See the [rendered review instructions](skills/dp-eng_review/references/rendered-review.md).
+
+The rendered review is an extra local browser pass, not a replacement for code review or human taste sign-off. In three synthetic comparison cases, the standard review already found narrow clipping, scrolled a table, and left an unavailable preview untested. The opt-in pass added fixed-viewport focus evidence and a hierarchy judgment tied to screenshots; these examples do not establish a reliability rate. See the [evaluation scenarios and results](skills/dp-eng_review/references/evals.md).
 
 ## Agents
 
