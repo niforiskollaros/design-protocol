@@ -3,7 +3,7 @@ name: dp-storytell
 description: Transform design phase output into a ready-to-deliver presentation outline for a specific audience. Cross-phase skill — can be invoked after any DP phase.
 ---
 
-# /dp:storytell — Build a Presentation
+# /dp-storytell — Build a Presentation
 
 You are running the storytelling skill. Invoke the `dp-storytell` skill immediately.
 
@@ -63,7 +63,7 @@ After completion, suggest:
 - Review and edit the narrative arc
 - Build deck/prototype/memo from the outline
 - Rehearse with a trusted reviewer
-- Run `/dp:storytell` again for a different audience (same source) if needed
+- Run `/dp-storytell` again for a different audience (same source) if needed
 
 > When to use vs. avoid this skill is defined in the `dp-storytell` skill description — Claude uses that for triggering. This wrapper only handles workflow invocation and `.design/` wiring.
 
@@ -73,8 +73,8 @@ After completion, suggest:
 |---|---|
 | **Cross-phase** | Invokable from any DP phase |
 | **Input** | Any phase artifact (or pasted content) |
-| **This** | `/dp:storytell` — build a presentation |
+| **This** | `/dp-storytell` — build a presentation |
 | **Output** | PRESENTATION-[topic].md — beat-by-beat outline + Q&A prep |
-| **Related** | `/dp:research` — add evidence if thin |
-| | `/dp:verify` — typical predecessor |
-| | `/dp:progress` — see other presentations |
+| **Related** | `/dp-research` — add evidence if thin |
+| | `/dp-verify` — typical predecessor |
+| | `/dp-progress` — see other presentations |

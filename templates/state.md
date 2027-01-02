@@ -79,7 +79,7 @@ Progress: [░░░░░░░░░░] 0%
 
 ### Deviations from Spec
 
-> Logged by /dp:execute in `.design/DEVIATIONS.md` when code forced a departure. /dp:eng_review targets these first; /dp:verify checks they were reconciled (W7).
+> Logged by /dp-execute in `.design/DEVIATIONS.md` when code forced a departure. /dp-eng_review targets these first; /dp-verify checks they were reconciled (W7).
 
 | Deviation | Reconciled in | Status |
 |-----------|---------------|--------|
@@ -105,19 +105,19 @@ Progress: [░░░░░░░░░░] 0%
 
 ## Quick Commands
 
-- `/dp:progress` — View this state summary
-- `/dp:execute` — Generate implementation (wireframe or polished)
-- `/dp:discuss` — Capture decisions before running a phase
-- `/dp:skip` — Skip current phase
-- `/dp:back` — Go back to previous phase
-- `/dp:verify` — Check deliverables
+- `/dp-progress` — View this state summary
+- `/dp-execute` — Generate implementation (wireframe or polished)
+- `/dp-discuss` — Capture decisions before running a phase
+- `/dp-skip` — Skip current phase
+- `/dp-back` — Go back to previous phase
+- `/dp-verify` — Check deliverables
 
 ## Phase Commands
 
-- `/dp:discovery` — Run discovery (Phase 1)
-- `/dp:ux` — Run usability (Phase 2)
-- `/dp:execute` — Generate wireframe (after Phase 2)
-- `/dp:ui` — Run visual design (Phase 3)
-- `/dp:execute` — Generate polished (after Phase 3)
-- `/dp:eng_review` — Run review (Phase 4)
-- `/dp:research` — Run research (optional)
+- `/dp-discovery` — Run discovery (Phase 1)
+- `/dp-ux` — Run usability (Phase 2)
+- `/dp-execute` — Generate wireframe (after Phase 2)
+- `/dp-ui` — Run visual design (Phase 3)
+- `/dp-execute` — Generate polished (after Phase 3)
+- `/dp-eng_review` — Run review (Phase 4)
+- `/dp-research` — Run research (optional)

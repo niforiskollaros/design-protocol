@@ -1,6 +1,6 @@
 ---
 name: dp-eng_review
-description: Audit code for accessibility violations, component quality, and implementation consistency. Use after /dp:ux and /dp:ui for building — this skill reviews what's been built. Phase 4 of DP workflow. Trigger with "/dp:eng_review [file or component]" for a structured code review, or opt into a local rendered review with "/dp-eng_review --rendered <url>".
+description: Audit code for accessibility violations, component quality, and implementation consistency. Use after /dp-ux and /dp-ui for building — this skill reviews what's been built. Phase 4 of DP workflow. Trigger with "/dp-eng_review [file or component]" for a structured code review, or opt into a local rendered review with "/dp-eng_review --rendered <url>".
 ---
 
 # Design Engineer — Code Quality & Implementation Review
@@ -19,7 +19,7 @@ This skill is Phase 4 of the DP (Design Protocol) workflow. It automatically det
 
 At the start of any invocation, detect the mode by checking for `.design/config.json`: if present, run in **workflow mode** (load prior-phase context, write outputs under `.design/`, update state, and hand off to the next phase); if absent, run in **standalone mode** (operate independently and offer to save output).
 
-At the start of any `/dp:eng_review` invocation:
+At the start of any `/dp-eng_review` invocation:
 
 1. **Check for `.design/config.json`**
 2. **If found** (workflow mode):
@@ -69,7 +69,7 @@ What file(s) should I review?
 
 ## When to Use This Skill
 
-- **After building** — Review implementations created with /dp:ux and /dp:ui guidance
+- **After building** — Review implementations created with /dp-ux and /dp-ui guidance
 - **Before merging** — Catch issues before they ship
 - **During refactoring** — Ensure quality isn't regressing
 - **Accessibility audits** — Detailed WCAG 2.2 AA compliance checks
@@ -94,7 +94,7 @@ What file(s) should I review?
 
 ## Re-Review: Rotate the Angle
 
-Reviews only find the next layer of problems when each pass looks from a genuinely different angle. When `/dp:eng_review` is invoked again on the same code (after fixes, or because the user wants a deeper pass), do NOT re-run the same sweep — that re-finds the same nothing.
+Reviews only find the next layer of problems when each pass looks from a genuinely different angle. When `/dp-eng_review` is invoked again on the same code (after fixes, or because the user wants a deeper pass), do NOT re-run the same sweep — that re-finds the same nothing.
 
 **At the top of a repeat review, read back your prior pass(es) in this conversation and state, in one line each:**
 
@@ -112,7 +112,7 @@ Reviews only find the next layer of problems when each pass looks from a genuine
 7. Seams between components — two components disagreeing about a prop shape, callback contract, or shared token
 8. Over-engineering — helpers with one caller, defensive guards on props the parent already validates, generic machinery for a single use case
 9. Discoverability — will this code make sense to a developer six months from now?
-10. Design-contract token compliance — when `design_system.path` is set in config, spot-check that values resolve to the contract's tokens; for the full three-persona pass, hand off to `/dp:design_check` rather than duplicating it here
+10. Design-contract token compliance — when `design_system.path` is set in config, spot-check that values resolve to the contract's tokens; for the full three-persona pass, hand off to `/dp-design_check` rather than duplicating it here
 
 An angle that repeats a prior pass under a different name doesn't count ("accessibility" then "WCAG compliance" is the same lens). If a repeat pass finds nothing AND its reasoning reads similar to the prior pass, that's a rubber stamp — pick a genuinely different angle and go again before reporting.
 
@@ -371,7 +371,7 @@ Progress: [██████████] 100%
 
 ### Last Activity
 - **Date:** [TIMESTAMP]
-- **Action:** Completed review phase with /dp:eng_review
+- **Action:** Completed review phase with /dp-eng_review
 - **Quality Score:** 78/100
 - **Ready to Ship:** No — 2 critical issues
 
@@ -418,12 +418,12 @@ Next Steps:
 ────────────────────────────────────────────────────────────────────────────────
 1. [ ] Fix [X] critical issues (required)
 2. [ ] Fix [Y] serious issues (recommended)
-3. [ ] Re-run /dp:eng_review to verify fixes
+3. [ ] Re-run /dp-eng_review to verify fixes
 
 [If ready to ship:]
 Verification:
 ────────────────────────────────────────────────────────────────────────────────
-→ /dp:verify to run comprehensive verification
+→ /dp-verify to run comprehensive verification
 → All design deliverables are in .design/phases/
 
 ═══════════════════════════════════════════════════════════════════════════════
@@ -506,7 +506,7 @@ The angle-rotation mechanic is adapted from the Foundry framework's challenge ro
 ## Workflow Navigation
 
 ```
-/dp:start    →    /dp:discovery    →    /dp:ux    →    /dp:execute    →    /dp:ui    →    /dp:execute    →    ┌─────────┐    →    /dp:verify
+/dp-start    →    /dp-discovery    →    /dp-ux    →    /dp-execute    →    /dp-ui    →    /dp-execute    →    ┌─────────┐    →    /dp-verify
                     Phase 1          Phase 2      (wireframe)          Phase 3      (polished)          │ YOU ARE  │
                                                                                                         │  HERE   │
                                                                                                         │ Phase 4 │
@@ -515,8 +515,8 @@ The angle-rotation mechanic is adapted from the Foundry framework's challenge ro
 
 | | |
 |---|---|
-| **Previous** | `/dp:execute` — Polished implementation |
-| **Current** | `/dp:eng_review` — Code review & a11y (Phase 4) |
-| **Next** | `/dp:verify` — Goal-backward verification |
-| **Related** | `/dp:back` — Return to UI if visual issues found |
-| | `/dp:discuss` — Capture review focus areas first |
+| **Previous** | `/dp-execute` — Polished implementation |
+| **Current** | `/dp-eng_review` — Code review & a11y (Phase 4) |
+| **Next** | `/dp-verify` — Goal-backward verification |
+| **Related** | `/dp-back` — Return to UI if visual issues found |
+| | `/dp-discuss` — Capture review focus areas first |

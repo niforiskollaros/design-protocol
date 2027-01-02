@@ -1,6 +1,6 @@
 # UI-SPEC.md Output Template (Workflow Mode)
 
-The full structure `/dp:ui` writes to `.design/phases/UI-SPEC.md` in workflow mode. Copy this scaffold and fill every placeholder.
+The full structure `/dp-ui` writes to `.design/phases/UI-SPEC.md` in workflow mode. Copy this scaffold and fill every placeholder.
 
 ## Contents
 

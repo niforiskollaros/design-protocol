@@ -3,7 +3,7 @@ name: dp-storytell
 description: >
   Transform design work into compelling stories for stakeholders, executives, engineering, and
   customers. Based on NNGroup storytelling methodology (Rachel Krause), Nancy Duarte, Minto Pyramid,
-  and Heath brothers' SUCCESs. Trigger for "/dp:storytell", design presentation, stakeholder
+  and Heath brothers' SUCCESs. Trigger for "/dp-storytell", design presentation, stakeholder
   review, exec update, research readout, design critique prep, pitch deck, demo script, design
   narrative, storytelling for UX. Cross-phase skill — invoke after any DP phase to produce
   a ready-to-deliver presentation outline with structure, speaker notes, and audience-specific
@@ -20,7 +20,7 @@ Great design loses to mediocre design that's better told. This skill packages th
 
 ## When to Use This Skill
 
-Run `/dp:storytell` when you need to:
+Run `/dp-storytell` when you need to:
 
 - **Pitch new design work** to leadership (get approval / budget)
 - **Review a design** with cross-functional stakeholders
@@ -32,9 +32,9 @@ Run `/dp:storytell` when you need to:
 - **Respond to skepticism** about a design direction
 
 **Don't use this skill for:**
-- Writing requirements → `/dp:prd`
-- Building a journey map → `/dp:journey`
-- Making design decisions → `/dp:ux`, `/dp:ui`
+- Writing requirements → `/dp-prd`
+- Building a journey map → `/dp-journey`
+- Making design decisions → `/dp-ux`, `/dp-ui`
 - Sprint-level updates (too tactical for narrative structure)
 
 ---
@@ -44,14 +44,14 @@ Run `/dp:storytell` when you need to:
 This is a **cross-phase skill** — it does not sit at a specific workflow position. It can be invoked:
 
 - After any DP phase to communicate the output
-- At end of workflow as a capstone (`/dp:verify` → `/dp:storytell`)
+- At end of workflow as a capstone (`/dp-verify` → `/dp-storytell`)
 - Standalone, not tied to a DP workflow
 
 ### Detecting Workflow Mode
 
 At the start of any invocation, detect the mode by checking for `.design/config.json`: if present, run in **workflow mode** (load prior-phase context, write outputs under `.design/`, update state, and hand off to the next phase); if absent, run in **standalone mode** (operate independently and offer to save output).
 
-At the start of any `/dp:storytell` invocation:
+At the start of any `/dp-storytell` invocation:
 
 1. **Check for `.design/config.json`**
 2. **If found** (workflow mode):
@@ -59,7 +59,7 @@ At the start of any `/dp:storytell` invocation:
    - Ask: "Which phase output are we telling the story of?"
    - Let the user pick: Discovery / PRD / Journey / Roadmap / Research / UX / UI / Review / Full workflow
    - Load the relevant `.design/phases/*.md` file(s)
-   - **Check for storytelling-specific context:** if the user ran `/dp:discuss` before this skill, load any `.design/phases/STORYTELL-*-CONTEXT.md` files that exist. Use them to pre-fill the audience, framework, and framing questions below.
+   - **Check for storytelling-specific context:** if the user ran `/dp-discuss` before this skill, load any `.design/phases/STORYTELL-*-CONTEXT.md` files that exist. Use them to pre-fill the audience, framework, and framing questions below.
    - Proceed to audience + format selection
 3. **If not found** (standalone mode):
    - Ask the user to describe or paste the content to be told as a story
@@ -343,7 +343,7 @@ After completing the presentation:
 ```markdown
 ### Last Activity
 - **Date:** [TIMESTAMP]
-- **Action:** Built presentation for [audience] with /dp:storytell
+- **Action:** Built presentation for [audience] with /dp-storytell
 - **Content type:** [type]
 - **Source phase:** [phase]
 ```
@@ -351,7 +351,7 @@ After completing the presentation:
 3. **Update `.design/config.json`:** APPEND a new entry to the existing `optional_phases.storytell.presentations` array and **flip `optional_phases.storytell.enabled` to `true`**. **Do not replace the array.** Multiple presentations (different topics, audiences, framings) coexist over the project's life — overwriting here silently drops every earlier presentation's metadata.
 
 Procedure:
-1. Set `optional_phases.storytell.enabled = true`. (Downstream consumers like `/dp:verify` key off this flag — without flipping it, the just-generated presentation is treated as if storytelling was never run.)
+1. Set `optional_phases.storytell.enabled = true`. (Downstream consumers like `/dp-verify` key off this flag — without flipping it, the just-generated presentation is treated as if storytelling was never run.)
 2. Read the current value of `optional_phases.storytell.presentations`. If it doesn't exist, initialize to `[]`.
 3. Dedupe key: `topic + audience + delivery_mode`. If an entry with the same key already exists, overwrite just that entry in place (user re-generated the same presentation). Otherwise, push a new entry.
 4. Write the full merged array back.
@@ -412,11 +412,11 @@ Next Steps:
 2. Build the deck/prototype/memo from the outline
 3. Rehearse with a trusted reviewer
 4. Deliver
-5. Return with outcome — optionally run /dp:storytell again for a different audience
+5. Return with outcome — optionally run /dp-storytell again for a different audience
 
 Or:
-→ /dp:storytell — Create another presentation for a different audience
-→ /dp:progress — Review full workflow status
+→ /dp-storytell — Create another presentation for a different audience
+→ /dp-progress — Review full workflow status
 ═══════════════════════════════════════════════════════════════════════════════
 ```
 
@@ -479,10 +479,10 @@ Respects these settings from `.design/config.json`:
 ## Workflow Navigation
 
 ```
-Any phase → /dp:storytell → Presentation artifact (for chosen audience)
+Any phase → /dp-storytell → Presentation artifact (for chosen audience)
 
                      ┌─────────────────────┐
-  Any DP phase ─────►│ /dp:storytell     │─────► PRESENTATION-[topic].md
+  Any DP phase ─────►│ /dp-storytell     │─────► PRESENTATION-[topic].md
                      │ Cross-phase skill   │
                      └─────────────────────┘
 ```
@@ -492,6 +492,6 @@ Any phase → /dp:storytell → Presentation artifact (for chosen audience)
 | **Triggered from** | Any DP phase, or standalone |
 | **Input** | Any phase output artifact (or pasted content) |
 | **Output** | PRESENTATION-[topic].md — ready-to-deliver narrative |
-| **Related** | `/dp:verify` — capstone review (typical predecessor) |
-| | `/dp:research` — if the presentation needs more evidence |
-| | `/dp:progress` — see other presentations created |
+| **Related** | `/dp-verify` — capstone review (typical predecessor) |
+| | `/dp-research` — if the presentation needs more evidence |
+| | `/dp-progress` — see other presentations created |

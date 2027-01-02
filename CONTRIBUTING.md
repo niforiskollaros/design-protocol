@@ -43,6 +43,7 @@ These invariants are checked by `test/install.test.js`. If you change one side, 
 - **Optional-phase keys** — every `optional_phases.<key>` a skill reads/writes must exist in the config schema (the `color`/`color_system` mismatch bug is the cautionary tale).
 - **Verification T-list** — the T1–T10 truths and W1–W6 wiring in `commands/dp-verify.md` must match the canonical list in `agents/dp-verifier.md`.
 - **Workflow-mode block** — the canonical "Detecting Workflow Mode" procedure must appear verbatim in every workflow skill.
+- **Command names** — every `/dp-<name>` (or colon-form) name in the README, commands, skills, agents, templates and installer output must be one the install creates.
 
 ## Running checks
 

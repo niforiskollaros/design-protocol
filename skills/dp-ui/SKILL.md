@@ -4,9 +4,9 @@ description: >
   Applies visual design principles and enterprise/B2B UI patterns to produce polished, professional
   interface specs — visual hierarchy, 8px grid systems, design tokens, component specifications, and
   data-dense layouts. Use as Phase 3 of the DP workflow, or standalone when designing dashboards,
-  complex tables, data-viz, or enterprise applications. Trigger with "/dp:ui", "visual design",
+  complex tables, data-viz, or enterprise applications. Trigger with "/dp-ui", "visual design",
   "design tokens", "dashboard", "data-dense", "complex table", or "enterprise UI". For user flows,
-  interaction states, and usability, use "/dp:ux" first; for color palettes, use "/dp:color".
+  interaction states, and usability, use "/dp-ux" first; for color palettes, use "/dp-color".
 ---
 
 # UI Design — Visual Principles & B2B Patterns
@@ -23,7 +23,7 @@ This skill is Phase 3 of the DP (Design Protocol) workflow. It automatically det
 
 At the start of any invocation, detect the mode by checking for `.design/config.json`: if present, run in **workflow mode** (load prior-phase context, write outputs under `.design/`, update state, and hand off to the next phase); if absent, run in **standalone mode** (operate independently and offer to save output).
 
-At the start of any `/dp:ui` invocation:
+At the start of any `/dp-ui` invocation:
 
 1. **Check for `.design/config.json`**
 2. **If found** (workflow mode):
@@ -31,7 +31,7 @@ At the start of any `/dp:ui` invocation:
    - Load `.design/phases/UX-DECISIONS.md` for interaction patterns
    - Load `.design/REQUIREMENTS.md` for visual requirements
    - Check `design_system.path` — if set, load that file too and switch to **apply mode** (see "Design Contract Mode" below)
-   - Check for `03-CONTEXT.md` if `/dp:discuss` was run first
+   - Check for `03-CONTEXT.md` if `/dp-discuss` was run first
    - Announce: "Loading context from discovery and UX phases..."
    - Display: "Components to design: [list from UX-DECISIONS.md]"
 3. **If not found** (standalone mode):
@@ -67,7 +67,7 @@ Your Focus This Phase:
 Apply visual design principles to create polished interface specifications.
 ────────────────────────────────────────────────────────────────────────────────
 
-Ready to proceed? Or /dp:back to revisit UX decisions.
+Ready to proceed? Or /dp-back to revisit UX decisions.
 ```
 
 ### Context Sources
@@ -148,7 +148,7 @@ When a design contract exists (`design_system.path` in config, or detected in th
 - **Honor the contract's stated principles** (elevation policy, typeface discipline, semantic vs. decorative color) over this skill's generic defaults wherever they conflict. The contract wins; note the conflict in one line.
 - **Gaps become proposals, not inventions.** When the design genuinely needs a token the contract lacks (a state color, a spacing step), add it to a **"Proposed token additions"** section in UI-SPEC.md — name, value, rationale, and where the contract should define it. Never silently use the raw value as if it were a token; that's how parallel systems are born.
 - **Grid and spacing derive from the contract's scale** — the 8px default below applies only when the contract doesn't define its own.
-- After polished implementation, hand off to `/dp:design_check` to verify the code actually resolves to the contract's tokens.
+- After polished implementation, hand off to `/dp-design_check` to verify the code actually resolves to the contract's tokens.
 
 Without a contract, this skill's normal behavior (create the tokens) applies unchanged — and the resulting UI-SPEC.md token tables are a reasonable seed for a future DESIGN.md.
 
@@ -179,7 +179,7 @@ Progress: [███████░░░] 75%
 
 ### Last Activity
 - **Date:** [TIMESTAMP]
-- **Action:** Completed UI phase with /dp:ui
+- **Action:** Completed UI phase with /dp-ui
 - **User:** [session user]
 
 ### Accumulated Context
@@ -229,11 +229,11 @@ Progress: [███████░░░] 75%
 
 Ready for Implementation & Review?
 ────────────────────────────────────────────────────────────────────────────────
-→ /dp:eng_review to review implementation (recommended)
+→ /dp-eng_review to review implementation (recommended)
 
 Or:
-→ /dp:progress to review full status
-→ /dp:back to revisit UX decisions
+→ /dp-progress to review full status
+→ /dp-back to revisit UX decisions
 
 ═══════════════════════════════════════════════════════════════════════════════
 ```
@@ -246,8 +246,8 @@ When no `.design/` directory exists:
 
 1. Output UI specifications inline (current behavior)
 2. Ask standard handoff question:
-   > "Would you like me to run `/dp:eng_review` to review the implementation?"
-3. Optionally offer: "Or start a full DP workflow with `/dp:start`?"
+   > "Would you like me to run `/dp-eng_review` to review the implementation?"
+3. Optionally offer: "Or start a full DP workflow with `/dp-start`?"
 
 ---
 
@@ -305,7 +305,7 @@ When `design_system.path` is set, run in Design Contract Mode (apply, don't inve
 
 ```
                                                                                               ┌─────────┐
-/dp:start    →    /dp:discovery    →    /dp:ux    →    /dp:execute    →                           │ YOU ARE  │    →    /dp:execute    →    /dp:eng_review    →    /dp:verify
+/dp-start    →    /dp-discovery    →    /dp-ux    →    /dp-execute    →                           │ YOU ARE  │    →    /dp-execute    →    /dp-eng_review    →    /dp-verify
                     Phase 1          Phase 2      (wireframe)                                  │  HERE   │         (polished)          Phase 4
                                                                                               │ Phase 3 │
                                                                                               └─────────┘
@@ -313,8 +313,8 @@ When `design_system.path` is set, run in Design Contract Mode (apply, don't inve
 
 | | |
 |---|---|
-| **Previous** | `/dp:execute` — Wireframe implementation |
-| **Current** | `/dp:ui` — Visual design & tokens (Phase 3) |
-| **Next** | `/dp:execute` — Generate polished implementation |
-| **Related** | `/dp:discuss` — Capture context before this phase |
-| | `/dp:back` — Return to UX if flows need changes |
+| **Previous** | `/dp-execute` — Wireframe implementation |
+| **Current** | `/dp-ui` — Visual design & tokens (Phase 3) |
+| **Next** | `/dp-execute` — Generate polished implementation |
+| **Related** | `/dp-discuss` — Capture context before this phase |
+| | `/dp-back` — Return to UX if flows need changes |

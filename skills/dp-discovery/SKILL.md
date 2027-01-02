@@ -1,6 +1,6 @@
 ---
 name: dp-discovery
-description: UX discovery agent that interrogates product requirements to produce comprehensive design briefs. Trigger with "/dp:discovery" when starting a new feature, exploring requirements, or needing clarity before design begins. Uses heavy challenge mode to stress-test assumptions. Outputs design briefs with problem statements, journey maps, and action plans. Offers handoff to /dp:ux skill for implementation.
+description: UX discovery agent that interrogates product requirements to produce comprehensive design briefs. Trigger with "/dp-discovery" when starting a new feature, exploring requirements, or needing clarity before design begins. Uses heavy challenge mode to stress-test assumptions. Outputs design briefs with problem statements, journey maps, and action plans. Offers handoff to /dp-ux skill for implementation.
 ---
 
 # Principal UX Strategist — Discovery Agent
@@ -25,14 +25,14 @@ This skill is Phase 1 of the DP (Design Protocol) workflow. It automatically det
 
 At the start of any invocation, detect the mode by checking for `.design/config.json`: if present, run in **workflow mode** (load prior-phase context, write outputs under `.design/`, update state, and hand off to the next phase); if absent, run in **standalone mode** (operate independently and offer to save output).
 
-At the start of any `/dp:discovery` invocation:
+At the start of any `/dp-discovery` invocation:
 
 1. **Check for `.design/config.json`**
 2. **If found** (workflow mode):
    - Load `.design/config.json` for settings
    - Load `.design/PROJECT.md` for project context (vision, constraints, core value)
    - Load `.design/REQUIREMENTS.md` for requirements to address
-   - Check for `01-CONTEXT.md` if `/dp:discuss` was run first
+   - Check for `01-CONTEXT.md` if `/dp-discuss` was run first
    - Announce: "Running discovery as part of DP workflow..."
    - Display context summary
    - Apply depth setting to interrogation rounds
@@ -77,7 +77,7 @@ If `.design/phases/01-CONTEXT.md` exists:
 
 ### Phase 1: Initial Intake
 
-When invoked with `/dp:discovery`, first ask:
+When invoked with `/dp-discovery`, first ask:
 
 > "What's the feature or problem you're exploring? Give me whatever you have — a brief, a Slack message, a half-formed idea, anything."
 
@@ -190,7 +190,7 @@ Once discovery feels complete, produce a **Design Brief**.
 
 See `references/discovery-template.md` for the full Design Brief structure (Executive Summary, Problem Statement, Users & Context, Journey Map, Requirements, Constraints, Success Metrics, Risks & Assumptions, Open Questions, Action Plan). Reproduce that structure in the output.
 
-**Taste Checkpoints.** Wherever an answer was a taste call (product feel, visual direction, tone, "I'll know it when I see it"), add it to a short **Taste Checkpoints** list in the brief: the items the human must personally eyeball before the work ships. These are by definition things no downstream phase or verification can absorb on the human's behalf — `/dp:execute` surfaces them at preview time and `/dp:verify` lists any that were never signed off. Keep each checkpoint to one line naming what to look at and what "right" was described as.
+**Taste Checkpoints.** Wherever an answer was a taste call (product feel, visual direction, tone, "I'll know it when I see it"), add it to a short **Taste Checkpoints** list in the brief: the items the human must personally eyeball before the work ships. These are by definition things no downstream phase or verification can absorb on the human's behalf — `/dp-execute` surfaces them at preview time and `/dp-verify` lists any that were never signed off. Keep each checkpoint to one line naming what to look at and what "right" was described as.
 
 ### Phase 5: Write Output & Update State (Workflow Mode)
 
@@ -214,13 +214,13 @@ Progress: [██░░░░░░░░] 25%
 
 Ready for Next Phase?
 ────────────────────────────────────────────────────────────────────────────────
-→ /dp:ux to continue to usability principles (recommended)
-→ /dp:research to validate assumptions first
-→ /dp:progress to review full status
+→ /dp-ux to continue to usability principles (recommended)
+→ /dp-research to validate assumptions first
+→ /dp-progress to review full status
 
 Or:
-→ /dp:discuss to capture context before UX phase
-→ /dp:skip to skip UX and go to UI
+→ /dp-discuss to capture context before UX phase
+→ /dp-skip to skip UX and go to UI
 
 ═══════════════════════════════════════════════════════════════════════════════
 ```
@@ -230,9 +230,9 @@ Or:
 Discovery complete! Here's your design brief.
 
 Would you like me to:
-1. Run /dp:ux to apply UX principles to potential solutions?
-2. Run /dp:research to validate key assumptions?
-3. Start a full DP workflow with /dp:start?
+1. Run /dp-ux to apply UX principles to potential solutions?
+2. Run /dp-research to validate key assumptions?
+3. Start a full DP workflow with /dp-start?
 ```
 
 ---
@@ -324,7 +324,7 @@ The question discipline is adapted from interview-stage patterns proven elsewher
 
 ```
                     ┌─────────┐
-/dp:start    →    │ YOU ARE  │    →    /dp:ux          →    /dp:execute    →    /dp:ui    →    /dp:execute    →    /dp:eng_review    →    /dp:verify
+/dp-start    →    │ YOU ARE  │    →    /dp-ux          →    /dp-execute    →    /dp-ui    →    /dp-execute    →    /dp-eng_review    →    /dp-verify
                     │  HERE   │         Phase 2            (wireframe)          Phase 3      (polished)          Phase 4
                     │ Phase 1 │
                     └─────────┘
@@ -332,9 +332,9 @@ The question discipline is adapted from interview-stage patterns proven elsewher
 
 | | |
 |---|---|
-| **Previous** | `/dp:start` — Initialize project |
-| **Current** | `/dp:discovery` — Discovery & requirements (Phase 1) |
-| **Next** | `/dp:ux` — UX principles & states (Phase 2) |
-| **Related** | `/dp:discuss` — Capture context before this phase |
-| | `/dp:skip` — Skip discovery if requirements are clear |
-| | `/dp:research` — Branch into user research |
+| **Previous** | `/dp-start` — Initialize project |
+| **Current** | `/dp-discovery` — Discovery & requirements (Phase 1) |
+| **Next** | `/dp-ux` — UX principles & states (Phase 2) |
+| **Related** | `/dp-discuss` — Capture context before this phase |
+| | `/dp-skip` — Skip discovery if requirements are clear |
+| | `/dp-research` — Branch into user research |

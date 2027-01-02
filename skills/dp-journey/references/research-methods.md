@@ -45,7 +45,7 @@ Enter hypothesis mode if any of these are true:
 
 ## Interview Question Bank — Journey-Focused
 
-Use these in `/dp:research` interviews to feed journey synthesis:
+Use these in `/dp-research` interviews to feed journey synthesis:
 
 ### Warm-up (establish context)
 - Walk me through the last time you [did the scenario activity]

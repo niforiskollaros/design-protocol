@@ -4,9 +4,9 @@ description: >
   Applies UX design principles to create intuitive, accessible, user-centered interfaces — user
   flows, interaction states, cognitive/usability foundations, and accessibility of interaction.
   Use as Phase 2 of the DP workflow, or standalone for any UX review, usability improvement, flow
-  design, state-coverage audit, or "make this more intuitive" request. Trigger with "/dp:ux", "UX
+  design, state-coverage audit, or "make this more intuitive" request. Trigger with "/dp-ux", "UX
   review", "usability", "user flow", "interaction states", "empty/error/loading states", or
-  "user-centered design". For visual styling, grids, and design tokens, use "/dp:ui" instead.
+  "user-centered design". For visual styling, grids, and design tokens, use "/dp-ui" instead.
 ---
 
 # UX/UI Design Excellence
@@ -23,13 +23,13 @@ This skill is Phase 2 of the DP (Design Protocol) workflow. It automatically det
 
 At the start of any invocation, detect the mode by checking for `.design/config.json`: if present, run in **workflow mode** (load prior-phase context, write outputs under `.design/`, update state, and hand off to the next phase); if absent, run in **standalone mode** (operate independently and offer to save output).
 
-At the start of any `/dp:ux` invocation:
+At the start of any `/dp-ux` invocation:
 
 1. **Check for `.design/config.json`**
 2. **If found** (workflow mode):
    - Load `.design/phases/DISCOVERY.md` for context
    - Load `.design/REQUIREMENTS.md` for requirements to address
-   - Check for `02-CONTEXT.md` if `/dp:discuss` was run first
+   - Check for `02-CONTEXT.md` if `/dp-discuss` was run first
    - Announce: "Loading context from discovery phase..."
    - Display summary: "Working on: [problem statement]"
 3. **If not found** (standalone mode):
@@ -60,7 +60,7 @@ Your Focus This Phase:
 Apply UX principles to design user flows and component states.
 ────────────────────────────────────────────────────────────────────────────────
 
-Ready to proceed? Or /dp:back to revisit discovery.
+Ready to proceed? Or /dp-back to revisit discovery.
 ```
 
 ### Context Sources
@@ -82,7 +82,7 @@ Ready to proceed? Or /dp:back to revisit discovery.
 1. **Always combine with frontend-design skill** — Read and apply both skills together
 2. **Audit against UX principles** — Check references/usability-principles.md
 3. **Verify accessibility** — Check references/accessibility-checklist.md
-4. **Apply proven patterns** — Check references/dp:ux-patterns.md for states, feedback, navigation
+4. **Apply proven patterns** — Check references/ux-patterns.md for states, feedback, navigation
 5. **Benchmark against excellence** — Check references/product-excellence.md for inspiration
 
 ---
@@ -302,7 +302,7 @@ Progress: [█████░░░░░] 50%
 
 ### Last Activity
 - **Date:** [TIMESTAMP]
-- **Action:** Completed UX phase with /dp:ux
+- **Action:** Completed UX phase with /dp-ux
 - **User:** [session user]
 
 ### Accumulated Context
@@ -349,12 +349,12 @@ Progress: [█████░░░░░] 50%
 
 Ready for Next Phase?
 ────────────────────────────────────────────────────────────────────────────────
-→ /dp:ui to continue to visual design (recommended)
-→ /dp:discuss to capture visual direction first
+→ /dp-ui to continue to visual design (recommended)
+→ /dp-discuss to capture visual direction first
 
 Or:
-→ /dp:progress to review full status
-→ /dp:back to revisit discovery
+→ /dp-progress to review full status
+→ /dp-back to revisit discovery
 
 ═══════════════════════════════════════════════════════════════════════════════
 ```
@@ -367,8 +367,8 @@ When no `.design/` directory exists:
 
 1. Output UX analysis inline (current behavior)
 2. Ask standard handoff question:
-   > "Would you like me to run `/dp:ui` for visual design principles?"
-3. Optionally offer: "Or start a full DP workflow with `/dp:start`?"
+   > "Would you like me to run `/dp-ui` for visual design principles?"
+3. Optionally offer: "Or start a full DP workflow with `/dp-start`?"
 
 ---
 
@@ -378,7 +378,7 @@ Load these as needed for detailed guidance:
 
 - **references/usability-principles.md** — Nielsen's heuristics + modern interpretations
 - **references/accessibility-checklist.md** — Essential WCAG compliance
-- **references/dp:ux-patterns.md** — Patterns for states, feedback, navigation, forms
+- **references/ux-patterns.md** — Patterns for states, feedback, navigation, forms
 - **references/product-excellence.md** — What makes Linear, Stripe, Notion exceptional
 
 ---
@@ -407,7 +407,7 @@ When `includeAllStates: true`, require full state matrix for all components.
 
 ```
                                          ┌─────────┐
-/dp:start    →    /dp:discovery    →       │ YOU ARE  │    →    /dp:execute    →    /dp:ui    →    /dp:execute    →    /dp:eng_review    →    /dp:verify
+/dp-start    →    /dp-discovery    →       │ YOU ARE  │    →    /dp-execute    →    /dp-ui    →    /dp-execute    →    /dp-eng_review    →    /dp-verify
                     Phase 1              │  HERE   │         (wireframe)          Phase 3      (polished)          Phase 4
                                          │ Phase 2 │
                                          └─────────┘
@@ -415,8 +415,8 @@ When `includeAllStates: true`, require full state matrix for all components.
 
 | | |
 |---|---|
-| **Previous** | `/dp:discovery` — Discovery & requirements (Phase 1) |
-| **Current** | `/dp:ux` — UX principles & states (Phase 2) |
-| **Next** | `/dp:execute` — Generate wireframe implementation |
-| **Related** | `/dp:discuss` — Capture context before this phase |
-| | `/dp:back` — Return to discovery if requirements changed |
+| **Previous** | `/dp-discovery` — Discovery & requirements (Phase 1) |
+| **Current** | `/dp-ux` — UX principles & states (Phase 2) |
+| **Next** | `/dp-execute` — Generate wireframe implementation |
+| **Related** | `/dp-discuss` — Capture context before this phase |
+| | `/dp-back` — Return to discovery if requirements changed |

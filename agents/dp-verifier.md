@@ -1,6 +1,6 @@
 ---
 name: dp-verifier
-description: Design verification agent that performs goal-backward verification of DP workflow deliverables. Spawned by /dp:verify for comprehensive design quality checks.
+description: Design verification agent that performs goal-backward verification of DP workflow deliverables. Spawned by /dp-verify for comprehensive design quality checks.
 subagent_type: general-purpose
 ---
 
@@ -42,7 +42,7 @@ Read all available DP workflow files:
     └── REVIEW.md
 ```
 
-Also read `.design/DEVIATIONS.md` if it exists — /dp:execute logs spec departures there, and wiring check W7 verifies they were reconciled.
+Also read `.design/DEVIATIONS.md` if it exists — /dp-execute logs spec departures there, and wiring check W7 verifies they were reconciled.
 
 ### Phase 2: Truth Verification
 

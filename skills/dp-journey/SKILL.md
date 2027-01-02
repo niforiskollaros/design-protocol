@@ -2,7 +2,7 @@
 name: dp-journey
 description: >
   Build customer journey maps, service blueprints, and omnichannel experience maps using NNGroup's
-  methodology (Kaplan, Salazar, Gibbons, Kaley). Trigger for "/dp:journey", journey map, customer
+  methodology (Kaplan, Salazar, Gibbons, Kaley). Trigger for "/dp-journey", journey map, customer
   journey, experience map, service blueprint, touchpoint map, omnichannel journey, CX journey,
   onboarding journey, journey management. Optional Phase 1.5b of DP workflow — runs between
   Discovery and UX, parallel to PRD. Produces research-grounded journey artifacts with
@@ -17,7 +17,7 @@ Create journey artifacts that align cross-functional teams around the *customer'
 
 ## When to Use This Skill
 
-Run `/dp:journey` when you need to:
+Run `/dp-journey` when you need to:
 
 - **Understand an existing experience** — map the current-state journey based on research
 - **Envision a new experience** — design the future-state journey before UX details
@@ -27,8 +27,8 @@ Run `/dp:journey` when you need to:
 - **Extend a journey into operations** — use a service blueprint to align frontstage + backstage
 
 **Don't use this skill for:**
-- Single-screen UX decisions — use `/dp:ux`
-- Feature specs — use `/dp:prd`
+- Single-screen UX decisions — use `/dp-ux`
+- Feature specs — use `/dp-prd`
 - User flow diagrams — those are part of UX, not journey mapping (flows are UI-centric; journeys are human-centric)
 
 ---
@@ -41,15 +41,15 @@ This skill is an optional sub-phase (Phase 1.5b) placed between Discovery and UX
 
 At the start of any invocation, detect the mode by checking for `.design/config.json`: if present, run in **workflow mode** (load prior-phase context, write outputs under `.design/`, update state, and hand off to the next phase); if absent, run in **standalone mode** (operate independently and offer to save output).
 
-At the start of any `/dp:journey` invocation:
+At the start of any `/dp-journey` invocation:
 
 1. **Check for `.design/config.json`**
 2. **If found** (workflow mode):
    - Load `.design/config.json` for settings
    - Load `.design/phases/DISCOVERY.md` for persona, problem, context
    - Load `.design/phases/PRD.md` if it exists
-   - Load any research artifacts under `.design/research/` if research was run (e.g., `RESEARCH-PLAN.md`, `FINDINGS-*.md`) — this is where `/dp:research` writes, not under `phases/`
-   - Check for `.design/phases/01.5b-CONTEXT.md` if `/dp:discuss` was run first
+   - Load any research artifacts under `.design/research/` if research was run (e.g., `RESEARCH-PLAN.md`, `FINDINGS-*.md`) — this is where `/dp-research` writes, not under `phases/`
+   - Check for `.design/phases/01.5b-CONTEXT.md` if `/dp-discuss` was run first
    - Announce: "Running journey mapping as part of DP workflow..."
 3. **If not found** (standalone mode):
    - Run with default behavior
@@ -112,8 +112,8 @@ The skill supports five distinct artifact types. Pick one per invocation based o
 See `references/journey-types.md` for the decision tree, comparison matrix, and worked examples of each type, and `references/map-structures.md` for the full swimlane template per type.
 
 ### Related but NOT produced by this skill
-- **Empathy Map** (Says/Thinks/Feels/Does quadrants) — attitudinal, not chronological. Use `/dp:research` synthesis instead.
-- **User Flow Diagram** — screen-by-screen, UI-centric. Use `/dp:ux`.
+- **Empathy Map** (Says/Thinks/Feels/Does quadrants) — attitudinal, not chronological. Use `/dp-research` synthesis instead.
+- **User Flow Diagram** — screen-by-screen, UI-centric. Use `/dp-ux`.
 
 ---
 
@@ -265,7 +265,7 @@ After completing the journey map:
 ```markdown
 ### Last Activity
 - **Date:** [TIMESTAMP]
-- **Action:** Completed journey mapping with /dp:journey
+- **Action:** Completed journey mapping with /dp-journey
 - **Artifact type:** [type]
 - **Mode:** [research-based | hypothesis]
 
@@ -294,8 +294,8 @@ After completing the journey map:
 ```
 
 **State-machine rules for this optional phase:**
-- **On entry** (as soon as the user invokes `/dp:journey`): set `workflow.current_optional_phase` to `"journey"` (if it isn't already). This lets `/dp:progress` and `/dp:skip` know the user is currently inside a subphase.
-- **On completion** (after writing JOURNEY-MAP.md): clear `workflow.current_optional_phase` to `null` so the main workflow is no longer marked as in-flight on a subphase. Do **not** change `workflow.current_phase` — the numeric main-phase value is governed by the main workflow skills (`/dp:discovery`, `/dp:ux`, etc.), not by optional subphases.
+- **On entry** (as soon as the user invokes `/dp-journey`): set `workflow.current_optional_phase` to `"journey"` (if it isn't already). This lets `/dp-progress` and `/dp-skip` know the user is currently inside a subphase.
+- **On completion** (after writing JOURNEY-MAP.md): clear `workflow.current_optional_phase` to `null` so the main workflow is no longer marked as in-flight on a subphase. Do **not** change `workflow.current_phase` — the numeric main-phase value is governed by the main workflow skills (`/dp-discovery`, `/dp-ux`, etc.), not by optional subphases.
 
 4. **If any [HYPOTHESIS] entries exist, update `.design/REQUIREMENTS.md`** with a "Validation Needed" section.
 
@@ -319,13 +319,13 @@ Summary:
 
 Ready for Next Phase?
 ────────────────────────────────────────────────────────────────────────────────
-→ /dp:ux — Continue to UX phase (recommended)
-→ /dp:research — Validate hypotheses first (if hypothesis mode)
-→ /dp:prd — Generate PRD incorporating journey insights
+→ /dp-ux — Continue to UX phase (recommended)
+→ /dp-research — Validate hypotheses first (if hypothesis mode)
+→ /dp-prd — Generate PRD incorporating journey insights
 
 Or:
-→ /dp:progress — Review full status
-→ /dp:back — Revisit discovery
+→ /dp-progress — Review full status
+→ /dp-back — Revisit discovery
 ═══════════════════════════════════════════════════════════════════════════════
 ```
 
@@ -340,7 +340,7 @@ When no `.design/` directory exists:
 3. Ask for research inputs (or enter hypothesis mode)
 4. Run the six-step process
 5. Output inline (rendered markdown)
-6. Offer: "Would you like to start a full DP workflow with `/dp:start`?"
+6. Offer: "Would you like to start a full DP workflow with `/dp-start`?"
 
 ---
 
@@ -401,7 +401,7 @@ Respects these settings from `.design/config.json`:
 
 ```
                                                     ┌─────────┐
-/dp:start → /dp:discovery → (/dp:prd) →  │ YOU ARE │  → /dp:ux → /dp:execute → /dp:ui → /dp:eng_review → /dp:verify
+/dp-start → /dp-discovery → (/dp-prd) →  │ YOU ARE │  → /dp-ux → /dp-execute → /dp-ui → /dp-eng_review → /dp-verify
               Phase 1         Phase 1.5a    │  HERE   │    Phase 2
                                             │ 1.5b    │
                                             └─────────┘
@@ -409,10 +409,10 @@ Respects these settings from `.design/config.json`:
 
 | | |
 |---|---|
-| **Previous** | `/dp:discovery` — Discovery (Phase 1) |
-| **Parallel** | `/dp:prd` — PRD generation (Phase 1.5a) |
-| **Current** | `/dp:journey` — Journey mapping (Phase 1.5b) |
-| **Next** | `/dp:ux` — UX principles & states (Phase 2) |
-| **Related** | `/dp:research` — Run research to validate hypotheses |
-| | `/dp:discuss` — Capture context before this phase |
-| | `/dp:back` — Return to discovery if scope changes |
+| **Previous** | `/dp-discovery` — Discovery (Phase 1) |
+| **Parallel** | `/dp-prd` — PRD generation (Phase 1.5a) |
+| **Current** | `/dp-journey` — Journey mapping (Phase 1.5b) |
+| **Next** | `/dp-ux` — UX principles & states (Phase 2) |
+| **Related** | `/dp-research` — Run research to validate hypotheses |
+| | `/dp-discuss` — Capture context before this phase |
+| | `/dp-back` — Return to discovery if scope changes |

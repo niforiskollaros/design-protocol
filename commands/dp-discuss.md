@@ -3,7 +3,7 @@ name: dp-discuss
 description: Capture design decisions and context before running a phase skill. Creates a CONTEXT.md file with resolved gray areas, assumptions, and direction.
 ---
 
-# /dp:discuss — Pre-Phase Decision Capture
+# /dp-discuss — Pre-Phase Decision Capture
 
 You are facilitating a discussion to capture context before running a phase skill. This ensures decisions are documented and the skill has clear direction.
 
@@ -24,7 +24,7 @@ ls .design/config.json 2>/dev/null
 
 **If not found:**
 ```
-No DP workflow found. Start one with /dp:start first.
+No DP workflow found. Start one with /dp-start first.
 ```
 
 ### Step 2: Determine Current Phase
@@ -56,45 +56,45 @@ Ready to discuss [Phase Name] phase direction.
 
 Ask questions based on the phase:
 
-**For Discovery (`/dp:discovery`):**
+**For Discovery (`/dp-discovery`):**
 1. "What do you already know about this feature/problem?"
 2. "Are there any assumptions you want me to challenge particularly hard?"
 3. "Any areas I should NOT probe deeply? (sensitive topics, already decided, etc.)"
 4. "What format would be most useful for the output?"
 
-**For PRD (`/dp:prd`, optional Phase 1.5a):**
+**For PRD (`/dp-prd`, optional Phase 1.5a):**
 1. "Who is the PRD for — stakeholders or Claude Code implementation?"
 2. "Which requirements from discovery are in scope for this PRD?"
 3. "Any decisions already made that the PRD should record rather than reopen?"
 
-**For Journey Mapping (`/dp:journey`, optional Phase 1.5b):**
+**For Journey Mapping (`/dp-journey`, optional Phase 1.5b):**
 1. "Which actor and scenario should the map cover?"
 2. "Do we have research to ground the map, or is this hypothesis mode?"
 3. "Which artifact type fits best? (journey map, experience map, service blueprint, etc.)"
 
-**For Roadmap (`/dp:roadmap`, optional Phase 1.5c):**
+**For Roadmap (`/dp-roadmap`, optional Phase 1.5c):**
 1. "What scope — team, product, or portfolio?"
 2. "Which prioritization framework do you prefer, if any?"
 3. "Are there fixed commitments that must appear in Now?"
 
-**For Color System (`/dp:color`, optional Phase 2b):**
+**For Color System (`/dp-color`, optional Phase 2b):**
 1. "Are there fixed brand colors or an existing palette we must build around?"
 2. "What accessibility level is the target — WCAG AA or AAA?"
 3. "Do we need dark mode token overrides, sRGB-only, or P3-enhanced output?"
 
-**For UX (`/dp:ux`):**
+**For UX (`/dp-ux`):**
 1. "Any specific user flows you want to prioritize?"
 2. "Are there UI patterns from elsewhere in the product we should match?"
 3. "Any accessibility requirements beyond WCAG AA?"
 4. "What states are most critical to define? (error handling, empty states, etc.)"
 
-**For UI (`/dp:ui`):**
+**For UI (`/dp-ui`):**
 1. "Any brand guidelines or design system constraints?"
 2. "Should we optimize for information density or breathing room?"
 3. "Are there specific components you need detailed specs for?"
 4. "Any existing visual patterns we must match?"
 
-**For Review (`/dp:eng_review`):**
+**For Review (`/dp-eng_review`):**
 1. "What files/components should I review?"
 2. "Any known issues you want me to focus on?"
 3. "What's the quality threshold? (strict vs. pragmatic)"
@@ -246,18 +246,18 @@ Use this inline template, replacing placeholders with gathered information:
 
 | Phase # | Phase Name | Skill | Context File |
 |---------|------------|-------|--------------|
-| 1 | Discovery | /dp:discovery | 01-CONTEXT.md |
-| 1.5a | PRD (optional) | /dp:prd | 01.5a-CONTEXT.md |
-| 1.5b | Journey (optional) | /dp:journey | 01.5b-CONTEXT.md |
-| 1.5c | Roadmap (optional) | /dp:roadmap | 01.5c-CONTEXT.md |
-| 2 | UX | /dp:ux | 02-CONTEXT.md |
-| 2b | Color System (optional) | /dp:color | 02b-CONTEXT.md |
-| 3 | UI | /dp:ui | 03-CONTEXT.md |
-| 4 | Review | /dp:eng_review | 04-CONTEXT.md |
+| 1 | Discovery | /dp-discovery | 01-CONTEXT.md |
+| 1.5a | PRD (optional) | /dp-prd | 01.5a-CONTEXT.md |
+| 1.5b | Journey (optional) | /dp-journey | 01.5b-CONTEXT.md |
+| 1.5c | Roadmap (optional) | /dp-roadmap | 01.5c-CONTEXT.md |
+| 2 | UX | /dp-ux | 02-CONTEXT.md |
+| 2b | Color System (optional) | /dp-color | 02b-CONTEXT.md |
+| 3 | UI | /dp-ui | 03-CONTEXT.md |
+| 4 | Review | /dp-eng_review | 04-CONTEXT.md |
 
 ## Optional: Research Context
 
-If user wants to discuss research before `/dp:research`:
+If user wants to discuss research before `/dp-research`:
 
 1. "What are the key unknowns you want to validate?"
 2. "Who do you have access to for research?"
@@ -279,7 +279,7 @@ Save to: `.design/research/RESEARCH-CONTEXT.md`
 
 | | |
 |---|---|
-| **This command** | `/dp:discuss` — Pre-phase decision capture |
-| **Use before** | Any phase skill (`/dp:discovery`, `/dp:ux`, `/dp:ui`, `/dp:eng_review`) |
+| **This command** | `/dp-discuss` — Pre-phase decision capture |
+| **Use before** | Any phase skill (`/dp-discovery`, `/dp-ux`, `/dp-ui`, `/dp-eng_review`) |
 | **Then run** | The phase skill that discussion was preparing for |
-| **Related** | `/dp:progress` — See which phase is next |
+| **Related** | `/dp-progress` — See which phase is next |

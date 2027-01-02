@@ -3,7 +3,7 @@ name: dp-verify
 description: Verify design deliverables are complete using goal-backward verification. Checks truths, artifacts, and wiring to ensure design quality before handoff.
 ---
 
-# /dp:verify — Design Deliverable Verification
+# /dp-verify — Design Deliverable Verification
 
 You are running goal-backward verification on the design workflow. This checks what must be TRUE, what must EXIST, and what must CONNECT.
 
@@ -37,7 +37,7 @@ Read whatever exists:
 - `.design/phases/COLOR-SYSTEM.md` (if color phase ran)
 - `.design/phases/UI-SPEC.md`
 - `.design/phases/REVIEW.md`
-- `.design/DEVIATIONS.md` (if /dp:execute logged spec departures)
+- `.design/DEVIATIONS.md` (if /dp-execute logged spec departures)
 
 ### Step 3: Run Truth Verification
 
@@ -182,7 +182,7 @@ SUMMARY
 CRITICAL GAPS (must fix)
 ────────────────────────────────────────────────────────────────────────────────
 1. UI-SPEC.md missing
-   → Run /dp:ui to generate visual specifications
+   → Run /dp-ui to generate visual specifications
 
 2. State coverage incomplete
    → Update UX-DECISIONS.md with: focus, disabled, empty states
@@ -196,9 +196,9 @@ TASTE CHECKPOINTS AWAITING SIGN-OFF (only the human can close these)
 
 RECOMMENDATIONS
 ────────────────────────────────────────────────────────────────────────────────
-1. [ ] Complete /dp:ui phase to generate UI-SPEC.md
+1. [ ] Complete /dp-ui phase to generate UI-SPEC.md
 2. [ ] Add missing states to UX-DECISIONS.md
-3. [ ] Re-run /dp:verify after addressing gaps
+3. [ ] Re-run /dp-verify after addressing gaps
 
 Re-examined [N] partial verdicts. Promoted [X]. Confirmed [Y]. Escalated [Z].
 
@@ -239,7 +239,7 @@ This command can spawn the `dp-verifier` agent for deeper analysis if needed.
 
 ## Rationale (recorded so future edits don't drift it)
 
-The PARTIAL re-examination step is adapted from the Foundry framework's demotion-review round: uncertain verdicts written in a fast first pass are wrong in both directions often enough that every one deserves a second, evidence-based look before it lands in a report the human acts on. The evidence requirement (quote or concrete reference per verdict) blocks verification-by-recollection, which is how a report passes files nobody re-opened. W7 exists because /dp:execute's deviations log is only honest bookkeeping if something downstream checks it was reconciled; without the check, deviations become a write-only file. Taste checkpoints are surfaced but never auto-failed because they are, by definition, the calls verification cannot make.
+The PARTIAL re-examination step is adapted from the Foundry framework's demotion-review round: uncertain verdicts written in a fast first pass are wrong in both directions often enough that every one deserves a second, evidence-based look before it lands in a report the human acts on. The evidence requirement (quote or concrete reference per verdict) blocks verification-by-recollection, which is how a report passes files nobody re-opened. W7 exists because /dp-execute's deviations log is only honest bookkeeping if something downstream checks it was reconciled; without the check, deviations become a write-only file. Taste checkpoints are surfaced but never auto-failed because they are, by definition, the calls verification cannot make.
 
 ---
 
@@ -247,8 +247,8 @@ The PARTIAL re-examination step is adapted from the Foundry framework's demotion
 
 | | |
 |---|---|
-| **This command** | `/dp:verify` — Goal-backward verification |
-| **Previous** | `/dp:eng_review` — Code review (Phase 4) |
-| **If gaps found** | `/dp:back` — Return to the phase that needs fixing |
+| **This command** | `/dp-verify` — Goal-backward verification |
+| **Previous** | `/dp-eng_review` — Code review (Phase 4) |
+| **If gaps found** | `/dp-back` — Return to the phase that needs fixing |
 | **If passed** | Workflow complete — ready for handoff |
-| **Related** | `/dp:progress` — Quick status overview |
+| **Related** | `/dp-progress` — Quick status overview |

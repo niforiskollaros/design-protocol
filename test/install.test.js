@@ -411,6 +411,51 @@ test('every workflow skill contains the canonical workflow-mode-detection senten
     `Skills missing the canonical mode-detection sentence: ${missing.join(', ')}`);
 });
 
+test('every DP command name shown to people is one the install creates', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dp-names-'));
+  const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).reduce((all, entry) => {
+    const full = path.join(dir, entry.name);
+    return all.concat(entry.isDirectory() ? walk(full) : full);
+  }, []);
+  try {
+    const env = { ...process.env, CLAUDE_CONFIG_DIR: tmpDir };
+    const run = (...args) => execFileSync(process.execPath, [path.join(ROOT, 'bin/install.js'), ...args], {
+      env, encoding: 'utf8', stdio: 'pipe'
+    });
+    const output = run('--global', '--auto') + run('--help');
+
+    // Claude Code's naming rule: a command is its path under commands/ with "/" as ":";
+    // a skill answers to its folder name and its frontmatter name.
+    const commandsDir = path.join(tmpDir, 'commands');
+    const installed = new Set(walk(commandsDir).filter(f => f.endsWith('.md'))
+      .map(f => path.relative(commandsDir, f).slice(0, -3).split(path.sep).join(':')));
+    fs.readdirSync(path.join(tmpDir, 'skills')).forEach(skill => {
+      installed.add(skill);
+      installed.add(parseFrontmatter(fs.readFileSync(path.join(tmpDir, 'skills', skill, 'SKILL.md'), 'utf8')).name);
+    });
+
+    // Color codes are stripped because their closing "m" would hide the name that follows.
+    const sources = [['installer output', output.replace(/\x1b\[[0-9;]*m/g, '')], ['README.md', readFile('README.md')]];
+    ['commands', 'skills', 'agents', 'templates'].forEach(dir => {
+      walk(path.join(ROOT, dir)).filter(f => /\.(md|json)$/.test(f))
+        .forEach(f => sources.push([path.relative(ROOT, f), fs.readFileSync(f, 'utf8')]));
+    });
+
+    // /dp-x, /dp:x and dp:x, but not file paths such as skills/dp-ux/SKILL.md
+    const mention = /(?<![\w.~\/-])(?:\/dp[:-]|dp:)[a-z_]+(?![a-z_\/]|\.[a-z])/g;
+    const unknown = [];
+    sources.forEach(([label, text]) => {
+      (text.match(mention) || []).forEach(found => {
+        if (!installed.has(found.replace(/^\//, ''))) unknown.push(`${label}: ${found}`);
+      });
+    });
+    assert.strictEqual(unknown.length, 0,
+      `Names the install does not create:\n  ${unknown.join('\n  ')}`);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
 // ─── Summary ────────────────────────────────────────────────────────────────
 
 console.log(`\n\x1b[1m${'─'.repeat(60)}\x1b[0m`);

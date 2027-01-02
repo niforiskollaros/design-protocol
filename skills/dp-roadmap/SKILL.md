@@ -2,7 +2,7 @@
 name: dp-roadmap
 description: >
   Build theme-based UX roadmaps using NNGroup's methodology (Sarah Gibbons). Trigger for
-  "/dp:roadmap", UX roadmap, design roadmap, product roadmap, theme roadmap, now/next/future
+  "/dp-roadmap", UX roadmap, design roadmap, product roadmap, theme roadmap, now/next/future
   roadmap, roadmap workshop, prioritization session, quarterly planning. Optional Phase 1.5c of
   DP workflow. Produces strategic, living roadmap artifacts organized by themes (problems to
   solve) rather than features (things to build), with Now/Next/Future time horizons and explicit
@@ -19,7 +19,7 @@ Build a strategic, living artifact that aligns, prioritizes, and communicates UX
 
 ## When to Use This Skill
 
-Run `/dp:roadmap` when you need to:
+Run `/dp-roadmap` when you need to:
 
 - **Plan quarterly or annual UX work** at a team or org level
 - **Align cross-functional stakeholders** around a shared set of problems
@@ -30,9 +30,9 @@ Run `/dp:roadmap` when you need to:
 
 **Don't use this skill for:**
 - Sprint planning or backlog grooming — roadmaps are strategic, not tactical
-- Feature specs or requirements — use `/dp:prd`
+- Feature specs or requirements — use `/dp-prd`
 - Engineering roadmaps (tech debt, infrastructure) — this is UX/product-oriented
-- Individual feature design — use `/dp:ux` + `/dp:ui`
+- Individual feature design — use `/dp-ux` + `/dp-ui`
 
 ---
 
@@ -44,16 +44,16 @@ This skill is an optional sub-phase (Phase 1.5c) placed between Discovery and UX
 
 At the start of any invocation, detect the mode by checking for `.design/config.json`: if present, run in **workflow mode** (load prior-phase context, write outputs under `.design/`, update state, and hand off to the next phase); if absent, run in **standalone mode** (operate independently and offer to save output).
 
-At the start of any `/dp:roadmap` invocation:
+At the start of any `/dp-roadmap` invocation:
 
 1. **Check for `.design/config.json`**
 2. **If found** (workflow mode):
    - Load `.design/config.json` for settings
    - Load `.design/phases/DISCOVERY.md` for problem context
    - Load `.design/phases/JOURNEY-MAP.md` if exists (opportunities feed themes)
-   - Load any research artifacts under `.design/research/` if any (findings feed themes) — this is where `/dp:research` writes, not under `phases/`
+   - Load any research artifacts under `.design/research/` if any (findings feed themes) — this is where `/dp-research` writes, not under `phases/`
    - Load `.design/phases/PRD.md` if exists (check alignment)
-   - Check for `.design/phases/01.5c-CONTEXT.md` if `/dp:discuss` was run first
+   - Check for `.design/phases/01.5c-CONTEXT.md` if `/dp-discuss` was run first
    - Announce: "Running roadmap generation as part of DP workflow..."
 3. **If not found** (standalone mode):
    - Ask: "Is this a new roadmap from scratch, or updating an existing one?"
@@ -292,7 +292,7 @@ After completing the roadmap:
 ```markdown
 ### Last Activity
 - **Date:** [TIMESTAMP]
-- **Action:** Completed UX roadmap with /dp:roadmap
+- **Action:** Completed UX roadmap with /dp-roadmap
 - **Type:** [roadmap_type]
 - **Themes count:** [N]
 
@@ -323,7 +323,7 @@ After completing the roadmap:
 ```
 
 **State-machine rules for this optional phase:**
-- **On entry** (as soon as the user invokes `/dp:roadmap`): set `workflow.current_optional_phase` to `"roadmap"`.
+- **On entry** (as soon as the user invokes `/dp-roadmap`): set `workflow.current_optional_phase` to `"roadmap"`.
 - **On completion** (after writing ROADMAP.md): clear `workflow.current_optional_phase` to `null`. Do **not** change `workflow.current_phase` — the numeric main-phase value is governed by main workflow skills.
 
 ---
@@ -347,13 +347,13 @@ Summary:
 
 Ready for Next Phase?
 ────────────────────────────────────────────────────────────────────────────────
-→ /dp:ux      — Continue to UX phase (work on Now themes)
-→ /dp:prd     — Generate PRD for highest-priority theme
-→ /dp:research — Close open questions / validate Future themes
+→ /dp-ux      — Continue to UX phase (work on Now themes)
+→ /dp-prd     — Generate PRD for highest-priority theme
+→ /dp-research — Close open questions / validate Future themes
 
 Or:
-→ /dp:progress — Review full status
-→ /dp:back    — Revisit discovery
+→ /dp-progress — Review full status
+→ /dp-back    — Revisit discovery
 ═══════════════════════════════════════════════════════════════════════════════
 ```
 
@@ -368,7 +368,7 @@ When no `.design/` directory exists:
 3. Ask roadmap type (4 options)
 4. Walk through 6-step process
 5. Output inline
-6. Offer: "Would you like to start a full DP workflow with `/dp:start`?"
+6. Offer: "Would you like to start a full DP workflow with `/dp-start`?"
 
 ---
 
@@ -409,7 +409,7 @@ Respects these settings from `.design/config.json`:
 
 ```
                                                             ┌─────────┐
-/dp:start → /dp:discovery → (/dp:prd) → (/dp:journey) → │ YOU ARE │ → /dp:ux → /dp:execute → /dp:ui → /dp:eng_review → /dp:verify
+/dp-start → /dp-discovery → (/dp-prd) → (/dp-journey) → │ YOU ARE │ → /dp-ux → /dp-execute → /dp-ui → /dp-eng_review → /dp-verify
               Phase 1         Phase 1.5a    Phase 1.5b     │  HERE   │   Phase 2
                                                             │  1.5c   │
                                                             └─────────┘
@@ -417,10 +417,10 @@ Respects these settings from `.design/config.json`:
 
 | | |
 |---|---|
-| **Previous** | `/dp:discovery` — Discovery (Phase 1) |
-| **Parallel** | `/dp:prd` — PRD (1.5a), `/dp:journey` — Journey mapping (1.5b) |
-| **Current** | `/dp:roadmap` — UX roadmap (Phase 1.5c) |
-| **Next** | `/dp:ux` — UX phase (Phase 2) |
-| **Related** | `/dp:research` — Close open questions / validate Future themes |
-| | `/dp:discuss` — Capture context before this phase |
-| | `/dp:back` — Return to discovery if scope changes |
+| **Previous** | `/dp-discovery` — Discovery (Phase 1) |
+| **Parallel** | `/dp-prd` — PRD (1.5a), `/dp-journey` — Journey mapping (1.5b) |
+| **Current** | `/dp-roadmap` — UX roadmap (Phase 1.5c) |
+| **Next** | `/dp-ux` — UX phase (Phase 2) |
+| **Related** | `/dp-research` — Close open questions / validate Future themes |
+| | `/dp-discuss` — Capture context before this phase |
+| | `/dp-back` — Return to discovery if scope changes |
