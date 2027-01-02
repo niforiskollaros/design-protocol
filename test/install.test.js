@@ -367,8 +367,13 @@ function buildSheet(change) {
 test('comparison sheet embeds matched captures with no scripts or outside references', () => {
   const { error, html, embedded } = buildSheet(() => {});
   assert.strictEqual(error, '');
-  const sources = html.match(/src="data:image\/png;base64,[^"]+/g).map(src => src.split(',')[1]);
-  assert.deepStrictEqual(sources.sort(), embedded.sort(), 'each capture must be embedded unchanged');
+  const shown = [...html.matchAll(/<img alt="([^"]*)" src="data:image\/png;base64,([^"]*)"/g)]
+    .map(match => [match[1], match[2]]);
+  const [aNarrow, aWide, bNarrow, bWide] = embedded;
+  assert.deepStrictEqual(shown, [
+    ['A at 390x844', aNarrow], ['B at 390x844', bNarrow],
+    ['A at 1280x800', aWide], ['B at 1280x800', bWide]
+  ], 'each capture must appear unchanged under its variant and viewport');
   assert.ok(html.includes('a font failed to load'), 'rendering limitations must reach the sheet');
   assert.ok(!/<script|<link|src="(?!data:)/i.test(html), 'sheet must be script-free and self-contained');
   assert.ok(html.includes('&lt;script&gt;'), 'manifest text must be escaped');

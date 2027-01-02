@@ -4,7 +4,6 @@
 
 const fs = require('fs');
 const path = require('path');
-const zlib = require('zlib');
 
 const VIEWPORTS = ['390x844', '1280x800'];
 const PNG_SIGNATURE = '89504e470d0a1a0a';
@@ -13,32 +12,21 @@ const isText = v => typeof v === 'string' && v.trim() !== '';
 const esc = v => String(v).replace(/[&<>"']/g, ch =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
-// Reads the whole PNG, so a cut-off or damaged file never counts as evidence.
+// A cheap check for size and truncation. Whether the image displays is checked in the browser.
 function readCapture(file) {
   const data = fs.readFileSync(file);
   if (data.length < 33 || data.toString('hex', 0, 8) !== PNG_SIGNATURE) {
     throw new Error('not a PNG file');
   }
-  const width = data.readUInt32BE(16);
-  const height = data.readUInt32BE(20);
-  const pixels = [];
-  let ended = false;
-  for (let at = 8; at + 12 <= data.length && !ended;) {
-    const length = data.readUInt32BE(at);
-    const type = data.toString('ascii', at + 4, at + 8);
-    if (at + 12 + length > data.length) break;
-    if (type === 'IDAT') pixels.push(data.slice(at + 8, at + 8 + length));
-    ended = type === 'IEND';
-    at += 12 + length;
+  let type = '';
+  for (let at = 8; type !== 'IEND';) {
+    if (at + 12 > data.length) throw new Error('the PNG is incomplete');
+    const next = at + 12 + data.readUInt32BE(at);
+    if (next > data.length) throw new Error('the PNG is incomplete');
+    type = data.toString('ascii', at + 4, at + 8);
+    at = next;
   }
-  if (!ended || !pixels.length) throw new Error('the PNG is incomplete');
-  const channels = { 0: 1, 2: 3, 3: 1, 4: 2, 6: 4 }[data[25]] || 0;
-  const rowBytes = 1 + Math.ceil(width * channels * data[24] / 8);
-  // Interlaced files are rare for screenshots; their layout is not length-checked.
-  if (zlib.inflateSync(Buffer.concat(pixels)).length < (data[28] ? 1 : rowBytes * height)) {
-    throw new Error('the PNG is incomplete');
-  }
-  return { data, width, height };
+  return { data, width: data.readUInt32BE(16), height: data.readUInt32BE(20) };
 }
 
 function check(manifest, baseDir) {

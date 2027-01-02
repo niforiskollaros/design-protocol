@@ -47,7 +47,7 @@ Name each region after its job on the screen, not its position or a variant's st
 
 Run `node <this skill's folder>/scripts/comparison-sheet.js manifest.json comparison.html`. It embeds the screenshots in one HTML file with no scripts and no outside references, and writes nothing when the evidence does not match. Report its reasons instead of editing the manifest to get past them. If Node or the script is unavailable, say that no sheet was built.
 
-Open the sheet and check that all four screenshots show. Give the user the sheet's absolute path, say that the screenshots inside it show the sample content, and ask which variant they choose for which region, and why. The choice is theirs; it is not a sign-off and completes no phase.
+Open the sheet in the browser and check that all four screenshots display. If any does not, or the sheet cannot be opened, do not hand it over; say why. Otherwise give the user the sheet's absolute path, say that the screenshots inside it show the sample content, and ask which variant they choose for which region, and why. The choice is theirs; it is not a sign-off and completes no phase.
 
 ## Record a choice
 
