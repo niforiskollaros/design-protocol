@@ -96,6 +96,8 @@ Used to typing a colon after `dp`? Use the hyphen: `/dp-` is what gets installed
 
 For an existing UI or polished preview, run `/dp-eng_review --rendered <local-preview-url>` and name the UI state, primary action, and user goal. The route must already be running, unauthenticated, and on loopback. The preview may request outside assets; the review reports observed outside requests and missing assets. The pass checks two viewport sizes; unavailable captures or interactions are reported as not checked. See the [rendered review instructions](skills/dp-eng_review/references/rendered-review.md).
 
+To compare two variants that are already running, run `/dp-eng_review --rendered <url-a> --compare <url-b>`. Matching screenshots are placed side by side in one local, script-free HTML file with each variant's gain and downside by named region; you choose, and the choice is recorded only if you ask. Nothing is built when the two screens do not match. See the [comparison sheet instructions](skills/dp-eng_review/references/comparison-sheet.md).
+
 The rendered review is an extra local browser pass, not a replacement for code review or human taste sign-off. See the [evaluation scenarios and results](skills/dp-eng_review/references/evals.md).
 
 ## Agents

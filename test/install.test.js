@@ -258,6 +258,8 @@ test('install --global --auto copies skills, commands, and agents; uninstall rem
       assert.ok(fs.existsSync(path.join(tmpDir, 'skills', skill, 'SKILL.md')),
         `Installed skill missing: ${skill}`);
     });
+    assert.ok(fs.existsSync(path.join(tmpDir, 'skills', 'dp-eng_review', 'scripts', 'comparison-sheet.js')),
+      'Installed comparison sheet script missing');
     expectedCommands.forEach(cmd => {
       assert.ok(fs.existsSync(path.join(tmpDir, 'commands', `${cmd}.md`)),
         `Installed command missing: ${cmd}`);
@@ -284,6 +286,70 @@ test('install --global --auto copies skills, commands, and agents; uninstall rem
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+});
+
+// ── Comparison sheet ────────────────────────────────────────────────────────
+
+console.log('\n\x1b[36mComparison Sheet\x1b[0m');
+
+function buildSheet(change) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dp-sheet-'));
+  try {
+    const png = (name, width, height) => {
+      const data = Buffer.alloc(24);
+      data.write('89504e470d0a1a0a', 0, 'hex');
+      data.writeUInt32BE(width, 16);
+      data.writeUInt32BE(height, 20);
+      fs.writeFileSync(path.join(dir, name), data);
+      return name;
+    };
+    const variant = label => ({
+      label, url: 'http://127.0.0.1:3000/', state: 'empty', sampleContent: 'no invoices',
+      captures: { '390x844': png(`${label}-n.png`, 780, 1688), '1280x800': png(`${label}-w.png`, 1280, 800) }
+    });
+    const side = { gain: '<script>alert(1)</script>', downside: 'None observed', evidence: '390x844' };
+    const manifest = {
+      goal: 'add an invoice', variants: [variant('A'), variant('B')],
+      regions: [{ name: 'Primary action', where: 'below the heading', variants: [side, side] }]
+    };
+    change(manifest, png);
+    fs.writeFileSync(path.join(dir, 'manifest.json'), JSON.stringify(manifest));
+    const out = path.join(dir, 'sheet.html');
+    let error = '';
+    try {
+      execFileSync(process.execPath, [
+        path.join(ROOT, 'skills/dp-eng_review/scripts/comparison-sheet.js'),
+        path.join(dir, 'manifest.json'), out
+      ], { stdio: 'pipe' });
+    } catch (err) {
+      error = String(err.stderr);
+    }
+    return { error, html: fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : null };
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+test('comparison sheet embeds matched captures with no scripts or outside references', () => {
+  const { error, html } = buildSheet(() => {});
+  assert.strictEqual(error, '');
+  assert.strictEqual(html.match(/src="data:image\/png;base64,/g).length, 4);
+  assert.ok(!/<script|<link|src="(?!data:)/i.test(html), 'sheet must be script-free and self-contained');
+  assert.ok(html.includes('&lt;script&gt;'), 'manifest text must be escaped');
+});
+
+test('comparison sheet is not written when the evidence does not match', () => {
+  const cases = [
+    [m => { m.variants[1].state = 'one invoice'; }, /state differs/],
+    [m => { m.variants[1].sampleContent = 'three invoices'; }, /sampleContent differs/],
+    [(m, png) => { png('B-n.png', 390, 1200); }, /not that viewport/],
+    [m => { delete m.variants[0].captures['1280x800']; }, /no 1280x800 capture/]
+  ];
+  cases.forEach(([change, reason]) => {
+    const { error, html } = buildSheet(change);
+    assert.strictEqual(html, null);
+    assert.ok(reason.test(error), `expected ${reason}, got: ${error}`);
+  });
 });
 
 // ── No hardcoded paths ──────────────────────────────────────────────────────
