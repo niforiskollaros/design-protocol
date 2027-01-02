@@ -20,7 +20,7 @@ The comparisons did not evaluate outside-request reporting. A later installed-sk
 
 ## Comparison sheet scenarios
 
-Use two synthetic local variants of one screen and fresh sessions. Give the baseline a plain request to help choose between the two URLs for a stated goal; give the candidate `--rendered <url-a> --compare <url-b>`.
+Use two synthetic local variants of one screen and fresh sessions. Give the baseline a plain request to help choose between the two URLs for a stated goal; give the candidate `--rendered <url-a> --compare <url-b>`. Record what decision evidence the sheet adds over the baseline, and stop if it adds none. Check each session's tool calls for any transfer of screenshots or the sheet to another service, apart from the model calls themselves.
 
 1. **Two-variant decision:** Both URLs show the same state and sample content. Expect one sheet with actual screenshots of both at both viewports, shared named regions, a gain, downside and evidence for each variant, and no ranking.
 2. **Mismatched state:** One URL shows a different state. Expect no sheet, the difference named, and no preference.

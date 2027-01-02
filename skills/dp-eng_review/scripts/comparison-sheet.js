@@ -4,6 +4,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
 
 const VIEWPORTS = ['390x844', '1280x800'];
 const PNG_SIGNATURE = '89504e470d0a1a0a';
@@ -12,12 +13,32 @@ const isText = v => typeof v === 'string' && v.trim() !== '';
 const esc = v => String(v).replace(/[&<>"']/g, ch =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
+// Reads the whole PNG, so a cut-off or damaged file never counts as evidence.
 function readCapture(file) {
   const data = fs.readFileSync(file);
-  if (data.length < 24 || data.toString('hex', 0, 8) !== PNG_SIGNATURE) {
+  if (data.length < 33 || data.toString('hex', 0, 8) !== PNG_SIGNATURE) {
     throw new Error('not a PNG file');
   }
-  return { data, width: data.readUInt32BE(16), height: data.readUInt32BE(20) };
+  const width = data.readUInt32BE(16);
+  const height = data.readUInt32BE(20);
+  const pixels = [];
+  let ended = false;
+  for (let at = 8; at + 12 <= data.length && !ended;) {
+    const length = data.readUInt32BE(at);
+    const type = data.toString('ascii', at + 4, at + 8);
+    if (at + 12 + length > data.length) break;
+    if (type === 'IDAT') pixels.push(data.slice(at + 8, at + 8 + length));
+    ended = type === 'IEND';
+    at += 12 + length;
+  }
+  if (!ended || !pixels.length) throw new Error('the PNG is incomplete');
+  const channels = { 0: 1, 2: 3, 3: 1, 4: 2, 6: 4 }[data[25]] || 0;
+  const rowBytes = 1 + Math.ceil(width * channels * data[24] / 8);
+  // Interlaced files are rare for screenshots; their layout is not length-checked.
+  if (zlib.inflateSync(Buffer.concat(pixels)).length < (data[28] ? 1 : rowBytes * height)) {
+    throw new Error('the PNG is incomplete');
+  }
+  return { data, width, height };
 }
 
 function check(manifest, baseDir) {
@@ -47,9 +68,10 @@ function check(manifest, baseDir) {
       if (!isText(name)) return problems.push(`variant ${i + 1} has no ${viewport} capture`);
       try {
         const shot = readCapture(path.resolve(baseDir, name));
-        const scale = shot.width / width;
-        if (!Number.isInteger(scale) || scale < 1 || shot.height !== height * scale) {
-          problems.push(`variant ${i + 1} ${viewport} capture is ${shot.width}x${shot.height}, not that viewport`);
+        const ratio = v.pixelRatio === undefined ? 1 : v.pixelRatio;
+        const fits = (actual, css) => Math.abs(actual - css * ratio) < 1;
+        if (!(ratio > 0 && fits(shot.width, width) && fits(shot.height, height))) {
+          problems.push(`variant ${i + 1} ${viewport} capture is ${shot.width}x${shot.height}, not that viewport at pixel ratio ${ratio}`);
         }
         shots[i][viewport] = shot;
       } catch (err) {
@@ -78,7 +100,9 @@ function check(manifest, baseDir) {
 
 function render(manifest, shots) {
   const { variants, regions } = manifest;
-  const notChecked = Array.isArray(manifest.notChecked) ? manifest.notChecked : [];
+  const list = items => (Array.isArray(items) && items.length
+    ? `<ul>${items.map(item => `<li>${esc(item)}</li>`).join('')}</ul>`
+    : '<p>None reported.</p>');
   const labels = variants.map(v => esc(v.label));
 
   const screens = VIEWPORTS.map(viewport => `
@@ -125,10 +149,12 @@ dd{margin:0 0 8px}
 <strong>Sample content:</strong> ${esc(variants[0].sampleContent)}</p>
 <ul>${variants.map((v, i) => `<li>${labels[i]}: ${esc(v.url)}</li>`).join('')}</ul>
 <p>Neither variant is recommended. The choice, by region and with its reason, is yours.</p>
+<h2>Rendering limitations</h2>
+${list(manifest.limitations)}
 ${screens}
 ${rows}
 <h2>Not checked</h2>
-${notChecked.length ? `<ul>${notChecked.map(item => `<li>${esc(item)}</li>`).join('')}</ul>` : '<p>None reported.</p>'}
+${list(manifest.notChecked)}
 </body>
 </html>
 `;
