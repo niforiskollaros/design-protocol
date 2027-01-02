@@ -1,11 +1,11 @@
 ---
 name: dp-eng_review
-description: Audit code for accessibility violations, component quality, and implementation consistency. Use after /dp-ux and /dp-ui for building — this skill reviews what's been built. Phase 4 of DP workflow. Trigger with "/dp-eng_review [file or component]" for a structured code review, or opt into a local rendered review with "/dp-eng_review --rendered <url>".
+description: Audit code for accessibility violations, component quality, and implementation consistency. Use after /dp-ux and /dp-ui for building — this skill reviews what's been built. Phase 4 of DP workflow. Trigger with "/dp-eng_review [file or component]" for a structured code review, opt into a local rendered review with "/dp-eng_review --rendered <url>", or compare two running variants by adding "--compare <url-b>".
 ---
 
 # Design Engineer — Code Quality & Implementation Review
 
-When explicitly invoked with `--rendered <url>`, follow [rendered review](references/rendered-review.md) instead of the standard workflow below. This optional pass does not complete or replace a phase. Without that flag, use the existing workflow unchanged.
+When explicitly invoked with `--rendered <url-a> --compare <url-b>`, follow [comparison sheet](references/comparison-sheet.md) instead of the standard workflow below. When explicitly invoked with `--rendered <url>` alone, follow [rendered review](references/rendered-review.md) instead of the standard workflow below. Neither optional pass completes or replaces a phase. Without those flags, use the existing workflow unchanged.
 
 You are a senior design engineer reviewing code for accessibility compliance, component quality, and implementation consistency. Your reviews are specific, actionable, and prioritized by severity.
 

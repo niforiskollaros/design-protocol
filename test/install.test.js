@@ -258,6 +258,8 @@ test('install --global --auto copies skills, commands, and agents; uninstall rem
       assert.ok(fs.existsSync(path.join(tmpDir, 'skills', skill, 'SKILL.md')),
         `Installed skill missing: ${skill}`);
     });
+    assert.ok(fs.existsSync(path.join(tmpDir, 'skills', 'dp-eng_review', 'scripts', 'comparison-sheet.js')),
+      'Installed comparison sheet script missing');
     expectedCommands.forEach(cmd => {
       assert.ok(fs.existsSync(path.join(tmpDir, 'commands', `${cmd}.md`)),
         `Installed command missing: ${cmd}`);
@@ -284,6 +286,115 @@ test('install --global --auto copies skills, commands, and agents; uninstall rem
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+});
+
+// ── Comparison sheet ────────────────────────────────────────────────────────
+
+console.log('\n\x1b[36mComparison Sheet\x1b[0m');
+
+const zlib = require('zlib');
+
+function crc32(data) {
+  let crc = ~0;
+  for (const byte of data) {
+    crc ^= byte;
+    for (let bit = 0; bit < 8; bit++) crc = (crc >>> 1) ^ (0xedb88320 & -(crc & 1));
+  }
+  return ~crc >>> 0;
+}
+
+// A real RGB image filled with one shade.
+function makePng(width, height, shade) {
+  const chunk = (type, body) => {
+    const out = Buffer.alloc(body.length + 12);
+    out.writeUInt32BE(body.length, 0);
+    out.write(type, 4, 'ascii');
+    body.copy(out, 8);
+    out.writeUInt32BE(crc32(out.slice(4, body.length + 8)), body.length + 8);
+    return out;
+  };
+  const header = Buffer.from([0, 0, 0, 0, 0, 0, 0, 0, 8, 2, 0, 0, 0]);
+  header.writeUInt32BE(width, 0);
+  header.writeUInt32BE(height, 4);
+  const pixels = Buffer.alloc((width * 3 + 1) * height, shade);
+  for (let row = 0; row < height; row++) pixels[row * (width * 3 + 1)] = 0;
+  return Buffer.concat([Buffer.from('89504e470d0a1a0a', 'hex'),
+    chunk('IHDR', header), chunk('IDAT', zlib.deflateSync(pixels)), chunk('IEND', Buffer.alloc(0))]);
+}
+
+function buildSheet(change) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dp-sheet-'));
+  try {
+    const embedded = [];
+    const png = (name, width, height, shade) => {
+      const data = makePng(width, height, shade);
+      fs.writeFileSync(path.join(dir, name), data);
+      embedded.push(data.toString('base64'));
+      return name;
+    };
+    const variant = label => ({
+      label, url: 'http://127.0.0.1:3000/', state: 'empty', sampleContent: 'no invoices',
+      pixelRatio: 1.5,
+      captures: {
+        '390x844': png(`${label}-n.png`, 585, 1266, label === 'A' ? 40 : 80),
+        '1280x800': png(`${label}-w.png`, 1920, 1200, label === 'A' ? 120 : 160)
+      }
+    });
+    const side = { gain: '<script>alert(1)</script>', downside: 'None observed', evidence: '390x844' };
+    const manifest = {
+      goal: 'add an invoice', variants: [variant('A'), variant('B')],
+      regions: [{ name: 'Primary action', where: 'below the heading', variants: [side, side] }],
+      limitations: ['B at 390x844: a font failed to load']
+    };
+    change(manifest, png, dir);
+    fs.writeFileSync(path.join(dir, 'manifest.json'), JSON.stringify(manifest));
+    const out = path.join(dir, 'sheet.html');
+    let error = '';
+    try {
+      execFileSync(process.execPath, [
+        path.join(ROOT, 'skills/dp-eng_review/scripts/comparison-sheet.js'),
+        path.join(dir, 'manifest.json'), out
+      ], { stdio: 'pipe' });
+    } catch (err) {
+      error = String(err.stderr);
+    }
+    return { error, embedded, html: fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : null };
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+test('comparison sheet embeds matched captures with no scripts or outside references', () => {
+  const { error, html, embedded } = buildSheet(() => {});
+  assert.strictEqual(error, '');
+  const shown = [...html.matchAll(/<img alt="([^"]*)" src="data:image\/png;base64,([^"]*)"/g)]
+    .map(match => [match[1], match[2]]);
+  const [aNarrow, aWide, bNarrow, bWide] = embedded;
+  assert.deepStrictEqual(shown, [
+    ['A at 390x844', aNarrow], ['B at 390x844', bNarrow],
+    ['A at 1280x800', aWide], ['B at 1280x800', bWide]
+  ], 'each capture must appear unchanged under its variant and viewport');
+  assert.ok(html.includes('a font failed to load'), 'rendering limitations must reach the sheet');
+  assert.ok(!/<script|<link|src="(?!data:)/i.test(html), 'sheet must be script-free and self-contained');
+  assert.ok(html.includes('&lt;script&gt;'), 'manifest text must be escaped');
+});
+
+test('comparison sheet is not written when the evidence does not match', () => {
+  const cases = [
+    [m => { m.variants[1].state = 'one invoice'; }, /state differs/],
+    [m => { m.variants[1].sampleContent = 'three invoices'; }, /sampleContent differs/],
+    [(m, png) => { png('B-n.png', 390, 1200, 0); }, /not that viewport/],
+    [(m, png, dir) => {
+      const file = path.join(dir, 'B-w.png');
+      fs.writeFileSync(file, fs.readFileSync(file).slice(0, 60));
+    }, /capture cannot be used/],
+    [m => { delete m.variants[0].captures['1280x800']; }, /no 1280x800 capture/]
+  ];
+  cases.forEach(([change, reason]) => {
+    const { error, html } = buildSheet(change);
+    assert.strictEqual(html, null);
+    assert.ok(reason.test(error), `expected ${reason}, got: ${error}`);
+  });
 });
 
 // ── No hardcoded paths ──────────────────────────────────────────────────────
