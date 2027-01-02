@@ -36,7 +36,7 @@ Progress: [██░░░░░░░░] 25%
 
 ### Last Activity
 - **Date:** [TIMESTAMP]
-- **Action:** Completed discovery phase with /dp:discovery
+- **Action:** Completed discovery phase with /dp-discovery
 - **User:** [session user]
 
 ### What Happened

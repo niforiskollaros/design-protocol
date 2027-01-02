@@ -1,13 +1,13 @@
 ---
 name: dp-research
-description: UX research agent that helps plan, execute, analyze, and present user research. Trigger with "/dp:research" when you need to conduct interviews, usability tests, or synthesize findings. Can pick up research questions from /dp:discovery briefs or work standalone. Provides templates, question frameworks, and bias-free facilitation guides. Optional branch in DP workflow.
+description: UX research agent that helps plan, execute, analyze, and present user research. Trigger with "/dp-research" when you need to conduct interviews, usability tests, or synthesize findings. Can pick up research questions from /dp-discovery briefs or work standalone. Provides templates, question frameworks, and bias-free facilitation guides. Optional branch in DP workflow.
 ---
 
 # UX Research — From Questions to Insights
 
 Structure your research so you can focus on listening, not figuring out what to ask next.
 
-> **This skill vs. the `dp-researcher` agent:** this skill is the **interactive** research assistant — use it when the user is working through research turn by turn in the main conversation. The `dp-researcher` agent is a **spawned subagent** for delegated, self-contained research work invoked by other commands (`/dp:discuss`, `/dp:verify`, `/dp:discovery`). Both write the same `.design/research/` artifacts; this skill's `references/` are the canonical method and synthesis guides for both.
+> **This skill vs. the `dp-researcher` agent:** this skill is the **interactive** research assistant — use it when the user is working through research turn by turn in the main conversation. The `dp-researcher` agent is a **spawned subagent** for delegated, self-contained research work invoked by other commands (`/dp-discuss`, `/dp-verify`, `/dp-discovery`). Both write the same `.design/research/` artifacts; this skill's `references/` are the canonical method and synthesis guides for both.
 
 ---
 
@@ -19,7 +19,7 @@ This skill is an **optional branch** in the DP (Design Protocol) workflow. It ca
 
 At the start of any invocation, detect the mode by checking for `.design/config.json`: if present, run in **workflow mode** (load prior-phase context, write outputs under `.design/`, update state, and hand off to the next phase); if absent, run in **standalone mode** (operate independently and offer to save output).
 
-At the start of any `/dp:research` invocation:
+At the start of any `/dp-research` invocation:
 
 1. **Check for `.design/config.json`**
 2. **If found** (workflow mode):
@@ -84,7 +84,7 @@ Research can branch from any phase and feeds insights back to update earlier doc
 - Needing help writing unbiased questions
 - Synthesizing research data into findings
 - Presenting research to stakeholders
-- Picking up "Research Needed" items from a `/dp:discovery` brief
+- Picking up "Research Needed" items from a `/dp-discovery` brief
 
 ---
 
@@ -92,7 +92,7 @@ Research can branch from any phase and feeds insights back to update earlier doc
 
 ### On Invocation
 
-When triggered with `/dp:research`, ask:
+When triggered with `/dp-research`, ask:
 
 > "What research challenge are you facing? I can help with:
 >
@@ -102,7 +102,7 @@ When triggered with `/dp:research`, ask:
 > 4. **Synthesize** — Turn raw data into insights
 > 5. **Present** — Structure findings for stakeholders
 >
-> Or if you have open questions from a `/dp:discovery` brief, paste them and I'll build a research plan.
+> Or if you have open questions from a `/dp-discovery` brief, paste them and I'll build a research plan.
 >
 > Where are you stuck?"
 
@@ -344,9 +344,9 @@ Impact on Design:
 
 Next Steps:
 ────────────────────────────────────────────────────────────────────────────────
-→ Continue to /dp:ux with validated understanding
-→ Update /dp:discovery brief if findings changed direction
-→ /dp:progress to see updated workflow status
+→ Continue to /dp-ux with validated understanding
+→ Update /dp-discovery brief if findings changed direction
+→ /dp-progress to see updated workflow status
 
 ═══════════════════════════════════════════════════════════════════════════════
 ```
@@ -422,7 +422,7 @@ When enabled, research outputs are tracked in the workflow state.
 ## Workflow Navigation
 
 ```
-/dp:start    →    /dp:discovery    →    /dp:ux    →    /dp:execute    →    /dp:ui    →    /dp:execute    →    /dp:eng_review    →    /dp:verify
+/dp-start    →    /dp-discovery    →    /dp-ux    →    /dp-execute    →    /dp-ui    →    /dp-execute    →    /dp-eng_review    →    /dp-verify
                     Phase 1   ↘      Phase 2      (wireframe)          Phase 3      (polished)          Phase 4
                                ┌─────────────┐
                                │   YOU ARE    │
@@ -433,8 +433,8 @@ When enabled, research outputs are tracked in the workflow state.
 
 | | |
 |---|---|
-| **Branches from** | `/dp:discovery` — Discovery (most common) or any phase |
-| **Current** | `/dp:research` — Research planning & synthesis (optional) |
+| **Branches from** | `/dp-discovery` — Discovery (most common) or any phase |
+| **Current** | `/dp-research` — Research planning & synthesis (optional) |
 | **Returns to** | The phase that triggered research |
-| **Related** | `/dp:discuss` — Capture research questions before starting |
-| | `/dp:discovery` — Re-run discovery if research changes assumptions |
+| **Related** | `/dp-discuss` — Capture research questions before starting |
+| | `/dp-discovery` — Re-run discovery if research changes assumptions |

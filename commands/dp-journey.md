@@ -3,7 +3,7 @@ name: dp-journey
 description: Build a customer journey map, service blueprint, or omnichannel experience map using NNGroup methodology. Optional phase 1.5b in DP workflow, runs between Discovery and UX.
 ---
 
-# /dp:journey — Journey Mapping Phase
+# /dp-journey — Journey Mapping Phase
 
 You are running the journey-mapping phase of the DP workflow. Invoke the `dp-journey` skill immediately.
 
@@ -31,9 +31,9 @@ If found → workflow mode. Load:
 - `.design/phases/DISCOVERY.md`
 - `.design/phases/PRD.md` (if exists)
 - Any research artifacts under `.design/research/` (e.g., `RESEARCH-PLAN.md`, `FINDINGS-*.md`)
-- `.design/phases/01.5b-CONTEXT.md` (if `/dp:discuss` was run)
+- `.design/phases/01.5b-CONTEXT.md` (if `/dp-discuss` was run)
 
-If not found → standalone mode. Ask the user whether they want to run the full DP workflow with `/dp:start`, or proceed standalone.
+If not found → standalone mode. Ask the user whether they want to run the full DP workflow with `/dp-start`, or proceed standalone.
 
 ### Step 2 — Invoke the skill
 
@@ -53,9 +53,9 @@ Invoke the `dp-journey` skill. The skill drives:
 ### Step 4 — Handoff
 
 After completion, suggest next step:
-- `/dp:ux` — continue to UX phase (most common)
-- `/dp:research` — if hypothesis-mode map needs validation
-- `/dp:prd` — if PRD hasn't been generated and journey insights should feed it
+- `/dp-ux` — continue to UX phase (most common)
+- `/dp-research` — if hypothesis-mode map needs validation
+- `/dp-prd` — if PRD hasn't been generated and journey insights should feed it
 
 > When to use vs. avoid this phase is defined in the `dp-journey` skill description — Claude uses that for triggering. This wrapper only handles workflow invocation and `.design/` wiring.
 
@@ -63,10 +63,10 @@ After completion, suggest next step:
 
 | | |
 |---|---|
-| **Previous** | `/dp:discovery` — Discovery (Phase 1) |
-| **Parallel** | `/dp:prd` — PRD (Phase 1.5a) |
-| **This** | `/dp:journey` — Journey mapping (Phase 1.5b) |
-| **Next** | `/dp:ux` — UX phase (Phase 2) |
-| **Related** | `/dp:research` — Validate hypotheses |
-| | `/dp:discuss` — Capture context first |
-| | `/dp:back` — Return to discovery |
+| **Previous** | `/dp-discovery` — Discovery (Phase 1) |
+| **Parallel** | `/dp-prd` — PRD (Phase 1.5a) |
+| **This** | `/dp-journey` — Journey mapping (Phase 1.5b) |
+| **Next** | `/dp-ux` — UX phase (Phase 2) |
+| **Related** | `/dp-research` — Validate hypotheses |
+| | `/dp-discuss` — Capture context first |
+| | `/dp-back` — Return to discovery |

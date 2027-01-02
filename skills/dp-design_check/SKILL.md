@@ -1,6 +1,6 @@
 ---
 name: dp-design_check
-description: "Verify that a UI implementation has fully and correctly applied the project's design system as defined in its design contract file (DESIGN.md or equivalent). Trigger with \"/dp:design_check\" after /dp:execute generates polished components, or standalone when the user asks to verify a prototype against a design system, check token coverage, find what's missing from their design file in an implementation, or generate a coverage report for a design team. Produces a structured gap report from three personas (Token Custodian, System Voice, Implementation Guard) and a copy-paste feedback report for the design-system owners. Do NOT trigger for general design feedback, visual critique, or UX review — this skill verifies design-contract coverage in existing code, nothing else."
+description: "Verify that a UI implementation has fully and correctly applied the project's design system as defined in its design contract file (DESIGN.md or equivalent). Trigger with \"/dp-design_check\" after /dp-execute generates polished components, or standalone when the user asks to verify a prototype against a design system, check token coverage, find what's missing from their design file in an implementation, or generate a coverage report for a design team. Produces a structured gap report from three personas (Token Custodian, System Voice, Implementation Guard) and a copy-paste feedback report for the design-system owners. Do NOT trigger for general design feedback, visual critique, or UX review — this skill verifies design-contract coverage in existing code, nothing else."
 ---
 
 # Design System Coverage Verifier
@@ -28,15 +28,15 @@ At the start of any invocation, detect the mode by checking for `.design/config.
 
 Resolve the contract in this order:
 
-1. **Workflow mode:** `design_system.path` in `.design/config.json` (set by `/dp:start` detection). If set but the file is missing, say so and fall through.
+1. **Workflow mode:** `design_system.path` in `.design/config.json` (set by `/dp-start` detection). If set but the file is missing, say so and fall through.
 2. **Detection:** glob the repo for conventional names — `DESIGN.md`, `design.md`, `docs/DESIGN.md`, `design-system.md`, `docs/design-system.md`. If exactly one is found, confirm it in one line and use it. If several, ask which.
-3. **Neither:** STOP and tell the user: *"I can't find a design contract (DESIGN.md or equivalent) in this project. Point me at one, or run `/dp:ui` first — its UI-SPEC.md can serve as the contract for this check."* In workflow mode, `.design/phases/UI-SPEC.md` is the fallback contract when no DESIGN.md exists.
+3. **Neither:** STOP and tell the user: *"I can't find a design contract (DESIGN.md or equivalent) in this project. Point me at one, or run `/dp-ui` first — its UI-SPEC.md can serve as the contract for this check."* In workflow mode, `.design/phases/UI-SPEC.md` is the fallback contract when no DESIGN.md exists.
 
 Also resolve the **implementation adapter** if one exists — a file of stack-specific code rules (conventionally `IMPLEMENTATION.md`, or `design_system.implementation_path` in config). It is optional; Persona 3 degrades gracefully without it.
 
 ### Scope
 
-The implementation to verify, in priority order: files named after the command (`/dp:design_check src/components/invoice-table.tsx`), the components `/dp:execute` generated this workflow (from `config.json` → `workflow.executions.*.output_dir`), or ask the user. HTML, CSS, JSX, and TSX are all valid inputs.
+The implementation to verify, in priority order: files named after the command (`/dp-design_check src/components/invoice-table.tsx`), the components `/dp-execute` generated this workflow (from `config.json` → `workflow.executions.*.output_dir`), or ask the user. HTML, CSS, JSX, and TSX are all valid inputs.
 
 ---
 
@@ -191,7 +191,7 @@ The last two sections are the highest-value signal to the design-system owners �
 
 ### State Updates (Workflow Mode)
 
-After a converged or halted run: note the result in `.design/STATE.md` (Last Activity + count line), and if any raw values were fixed in code, log nothing extra — but if a gap was accepted rather than fixed, record it in `.design/DEVIATIONS.md` so `/dp:verify`'s W7 check sees it was a decision, not an oversight.
+After a converged or halted run: note the result in `.design/STATE.md` (Last Activity + count line), and if any raw values were fixed in code, log nothing extra — but if a gap was accepted rather than fixed, record it in `.design/DEVIATIONS.md` so `/dp-verify`'s W7 check sees it was a decision, not an oversight.
 
 ---
 
@@ -205,8 +205,8 @@ This skill generalizes a production design-system verifier built for a specific 
 
 | | |
 |---|---|
-| **This skill** | `/dp:design_check` — Verify design-contract coverage in code |
-| **Runs after** | `/dp:execute` (polished) — or standalone on any prototype |
-| **Complements** | `/dp:eng_review` — code quality & a11y (different concerns, same code) |
+| **This skill** | `/dp-design_check` — Verify design-contract coverage in code |
+| **Runs after** | `/dp-execute` (polished) — or standalone on any prototype |
+| **Complements** | `/dp-eng_review` — code quality & a11y (different concerns, same code) |
 | **Feeds** | `.design/DESIGN-FEEDBACK.md` — report for the design-system owners |
-| **Related** | `/dp:verify` — workflow-level verification |
+| **Related** | `/dp-verify` — workflow-level verification |

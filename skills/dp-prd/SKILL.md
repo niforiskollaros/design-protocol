@@ -6,7 +6,7 @@ description: >
   Also trigger for PM phrases: "document this feature", "write up a product spec", "create requirements
   for X", "spec out a new feature". Also trigger for designer phrases: "document this component/screen/
   flow/pattern", "spec out this interaction", "formalise this design", "write up requirements for this
-  design". Also trigger immediately when the user types /prd or /dp:prd — jump straight to
+  design". Also trigger immediately when the user types /prd or /dp-prd — jump straight to
   Phase 1 initiation. Supports new PRDs, updates to existing ones, stakeholder-ready output and
   Claude Code-ready specs. Always use this skill — don't generate a PRD without it.
 ---
@@ -31,11 +31,11 @@ PRD is an **optional sub-phase (1.5a)** of the DP workflow. Detect mode at the s
 2. **If found (workflow mode):**
    - Check `optional_phases.prd.enabled`. If not enabled, ask: "PRD phase isn't enabled for this project. Enable it and proceed? (y/n)"; on yes, set `optional_phases.prd.enabled` to `true`.
    - Load `.design/phases/DISCOVERY.md` for problem, users, and requirements already gathered — do **not** re-interview for what discovery already answered; only fill gaps.
-   - Load `.design/phases/01.5a-CONTEXT.md` if `/dp:discuss` was run before this phase.
-   - Always write a Markdown copy of the PRD to `.design/phases/PRD.md` (in addition to any docx/HTML the user requested), because downstream phases (`/dp:journey`, `/dp:ux`) read that path.
+   - Load `.design/phases/01.5a-CONTEXT.md` if `/dp-discuss` was run before this phase.
+   - Always write a Markdown copy of the PRD to `.design/phases/PRD.md` (in addition to any docx/HTML the user requested), because downstream phases (`/dp-journey`, `/dp-ux`) read that path.
    - On completion, update `.design/config.json`: set `optional_phases.prd.completed` to `true`, `optional_phases.prd.timestamp` to the current ISO 8601 timestamp, and `optional_phases.prd.output` to `.design/phases/PRD.md`.
    - Update `.design/STATE.md`: mark the PRD row complete in the Optional table and add a Last Activity entry.
-   - Handoff: "PRD complete. Next: `/dp:journey` to map the experience, or `/dp:ux` to start UX design."
+   - Handoff: "PRD complete. Next: `/dp-journey` to map the experience, or `/dp-ux` to start UX design."
 3. **If not found (standalone mode):** run normally and output inline / in the requested format; offer to save.
 
 ## Step 1 — Initiation

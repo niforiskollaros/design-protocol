@@ -3,7 +3,7 @@ name: dp-execute
 description: Generate working implementation from DP phase outputs. After UX phase creates interactive wireframe; after UI phase creates polished React + Tailwind + shadcn components.
 ---
 
-# /dp:execute — Generate Implementation
+# /dp-execute — Generate Implementation
 
 You are generating a working implementation from DP workflow outputs. This command auto-detects the current phase and generates appropriate code.
 
@@ -22,7 +22,7 @@ Read `.design/config.json` and validate before proceeding:
 
 **Validate:** Ensure the file is valid JSON and has `workflow.phases_completed` (array). If config is missing or corrupted, show:
 ```
-⚠ Cannot read .design/config.json — run /dp:start to initialize or /dp:progress to repair.
+⚠ Cannot read .design/config.json — run /dp-start to initialize or /dp-progress to repair.
 ```
 
 Then determine execution mode:
@@ -37,7 +37,7 @@ if (uiComplete) {
 } else if (uxComplete) {
   mode = 'wireframe';
 } else {
-  error('Run /dp:ux first to generate UX decisions');
+  error('Run /dp-ux first to generate UX decisions');
 }
 ```
 
@@ -326,7 +326,7 @@ Deviations go in `.design/DEVIATIONS.md` (create it with a `# Deviations` title 
   **Lesson:** [one line — what the spec should have covered]
 ```
 
-This log is load-bearing downstream: `/dp:eng_review` reads it FIRST and treats every entry as a prime review target (deviations are exactly the parts of the implementation no design phase ever saw), and `/dp:verify` fails wiring if deviations exist that no phase document was updated to reflect. If generation matched the specs exactly, don't create the file.
+This log is load-bearing downstream: `/dp-eng_review` reads it FIRST and treats every entry as a prime review target (deviations are exactly the parts of the implementation no design phase ever saw), and `/dp-verify` fails wiring if deviations exist that no phase document was updated to reflect. If generation matched the specs exactly, don't create the file.
 
 ### Step 7: Generate Preview Page
 
@@ -464,9 +464,9 @@ Update `.design/config.json`:
 
 | Scenario | Response |
 |----------|----------|
-| No UX phase complete | "Run /dp:ux first to define components and interactions" |
-| Missing UX-DECISIONS.md | "UX-DECISIONS.md not found. Run /dp:ux to generate it." |
-| Missing UI-SPEC.md (polished) | "UI-SPEC.md not found. Run /dp:ui first, or use wireframe mode." |
+| No UX phase complete | "Run /dp-ux first to define components and interactions" |
+| Missing UX-DECISIONS.md | "UX-DECISIONS.md not found. Run /dp-ux to generate it." |
+| Missing UI-SPEC.md (polished) | "UI-SPEC.md not found. Run /dp-ui first, or use wireframe mode." |
 | Component directory not found | Ask user for preferred location (see Step 4 detection) |
 | Component files already exist | Ask: "Overwrite existing files?" with diff preview |
 | shadcn not installed (polished) | Warn and offer to generate without shadcn, or provide install command |
@@ -498,7 +498,7 @@ Preview page:
 DEVIATIONS FROM SPEC ({N})
 ────────────────────────────────────────────────────────────────────────────────
 → [One line per deviation: what the spec said vs. what was built]
-→ Full log: .design/DEVIATIONS.md — /dp:eng_review will target these first
+→ Full log: .design/DEVIATIONS.md — /dp-eng_review will target these first
 
 {If the design brief has Taste Checkpoints}
 TASTE CHECKPOINTS — only you can sign these off
@@ -511,17 +511,17 @@ NEXT STEPS
 {If wireframe}
 → Run `{devCommand}` and visit http://localhost:{devPort}/preview/{feature-name}
 → Test interactions and validate UX flow
-→ When satisfied, run /dp:ui to design visual specs
-→ Then /dp:execute again for polished implementation
+→ When satisfied, run /dp-ui to design visual specs
+→ Then /dp-execute again for polished implementation
 
 {If polished}
 → Run `{devCommand}` and visit http://localhost:{devPort}/preview/{feature-name}
 → Verify visual design matches UI-SPEC.md
 {If design_system.path is set}
-→ Run /dp:design_check to verify design-contract token coverage
-→ When satisfied, run /dp:eng_review for code review
+→ Run /dp-design_check to verify design-contract token coverage
+→ When satisfied, run /dp-eng_review for code review
 → Optional: run /dp-eng_review --rendered <local-preview-url> for a separate local screen review (name the state, primary action, and user goal)
-→ Then /dp:verify to complete workflow
+→ Then /dp-verify to complete workflow
 
 ═══════════════════════════════════════════════════════════════════════════════
 ```
@@ -560,8 +560,8 @@ The deviations log (adapted from the Foundry framework's build-it stage) replace
 
 | | |
 |---|---|
-| **This command** | `/dp:execute` — Generate implementation |
-| **Wireframe mode** | Runs after `/dp:ux` (Phase 2) → next: `/dp:ui` (Phase 3) |
-| **Polished mode** | Runs after `/dp:ui` (Phase 3) → next: `/dp:eng_review` (Phase 4) |
-| **Related** | `/dp:progress` — Check which mode will run |
-| | `/dp:back` — Return to previous phase if output needs changes |
+| **This command** | `/dp-execute` — Generate implementation |
+| **Wireframe mode** | Runs after `/dp-ux` (Phase 2) → next: `/dp-ui` (Phase 3) |
+| **Polished mode** | Runs after `/dp-ui` (Phase 3) → next: `/dp-eng_review` (Phase 4) |
+| **Related** | `/dp-progress` — Check which mode will run |
+| | `/dp-back` — Return to previous phase if output needs changes |

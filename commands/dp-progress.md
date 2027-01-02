@@ -3,7 +3,7 @@ name: dp-progress
 description: Display current DP workflow status, phase progress, and accumulated context. Shows where you are in the design process and what comes next.
 ---
 
-# /dp:progress — View Workflow Status
+# /dp-progress — View Workflow Status
 
 You are displaying the current DP workflow status. This command reads state and provides a clear picture of progress.
 
@@ -21,8 +21,8 @@ ls .design/config.json 2>/dev/null
 ```
 No DP workflow found in this directory.
 
-Start one with: /dp:start
-Or run skills standalone: /dp:discovery, /dp:ux, /dp:ui, /dp:eng_review
+Start one with: /dp-start
+Or run skills standalone: /dp-discovery, /dp-ux, /dp-ui, /dp-eng_review
 ```
 
 ### Step 2: Load and Validate State Files
@@ -136,16 +136,16 @@ RECENT DECISIONS
 
 NEXT ACTIONS
 ────────────────────────────────────────────────────────────────────────────────
-→ Run /dp:ux to continue with usability principles
-  Or /dp:discuss to capture decisions first
+→ Run /dp-ux to continue with usability principles
+  Or /dp-discuss to capture decisions first
 
 ═══════════════════════════════════════════════════════════════════════════════
 QUICK COMMANDS
 ═══════════════════════════════════════════════════════════════════════════════
-/dp:discovery     — Discovery (Phase 1)      /dp:discuss  — Capture decisions
-/dp:ux           — UX principles (Phase 2)  /dp:skip     — Skip current phase
-/dp:ui           — Visual design (Phase 3)  /dp:back     — Go to previous phase
-/dp:eng_review — Review (Phase 4)      /dp:verify   — Check deliverables
+/dp-discovery     — Discovery (Phase 1)      /dp-discuss  — Capture decisions
+/dp-ux           — UX principles (Phase 2)  /dp-skip     — Skip current phase
+/dp-ui           — Visual design (Phase 3)  /dp-back     — Go to previous phase
+/dp-eng_review — Review (Phase 4)      /dp-verify   — Check deliverables
 ═══════════════════════════════════════════════════════════════════════════════
 ```
 
@@ -176,7 +176,7 @@ From `config.json`:
 - `blocked` — Cannot proceed (show blockers from STATE.md)
 - `complete` — All phases done
 - `gaps` — Review or verification found issues needing iteration
-- `verified` — `/dp:verify` passed with no gaps
+- `verified` — `/dp-verify` passed with no gaps
 
 ## Error Handling
 
@@ -190,7 +190,7 @@ From `config.json`:
 
 | | |
 |---|---|
-| **This command** | `/dp:progress` — View workflow status |
+| **This command** | `/dp-progress` — View workflow status |
 | **Useful anytime** | Works at any point in the workflow |
-| **Related** | `/dp:start` — Initialize if no workflow found |
-| | `/dp:verify` — Detailed quality check at end of workflow |
+| **Related** | `/dp-start` — Initialize if no workflow found |
+| | `/dp-verify` — Detailed quality check at end of workflow |

@@ -263,11 +263,11 @@ Examples:
 
 ${c.bright}What Gets Installed:${c.reset}
   ~/.claude/skills/      11 design skills (dp-discovery, dp-prd, dp-journey, dp-roadmap, dp-ux, dp-color, dp-ui, dp-eng_review, dp-research, dp-storytell, dp-design_check)
-  ~/.claude/commands/    12 workflow commands (dp:start, dp:execute, dp:prd, dp:journey, dp:roadmap, dp:color, dp:storytell, etc.)
+  ~/.claude/commands/    12 workflow commands (dp-start, dp-execute, dp-prd, dp-journey, dp-roadmap, dp-color, dp-storytell, etc.)
   ~/.claude/agents/      2 specialized agents
 
 ${c.bright}Workflow:${c.reset}
-  /dp:start → /dp:discovery → /dp:ux → /dp:execute → /dp:ui → /dp:execute → /dp:eng_review → /dp:verify
+  /dp-start → /dp-discovery → /dp-ux → /dp-execute → /dp-ui → /dp-execute → /dp-eng_review → /dp-verify
 `);
     process.exit(0);
   }
@@ -451,15 +451,15 @@ ${c.bright}Installed:${c.reset}
   ${c.cyan}${counts.agents}${c.reset} agents     → ${dirs.agentsDir}
 
 ${c.bright}Quick Start:${c.reset}
-  ${c.cyan}/dp:start${c.reset}       Start a new design workflow
-  ${c.cyan}/dp:progress${c.reset}    Check workflow status
-  ${c.cyan}/dp:execute${c.reset}     Generate implementation
+  ${c.cyan}/dp-start${c.reset}       Start a new design workflow
+  ${c.cyan}/dp-progress${c.reset}    Check workflow status
+  ${c.cyan}/dp-execute${c.reset}     Generate implementation
 
 ${c.bright}Design Skills:${c.reset}
-  ${c.cyan}/dp:discovery${c.reset}        Discovery & requirements
-  ${c.cyan}/dp:ux${c.reset}              UX principles & states
-  ${c.cyan}/dp:ui${c.reset}              Visual design & tokens
-  ${c.cyan}/dp:eng_review${c.reset} Code review & a11y
+  ${c.cyan}/dp-discovery${c.reset}        Discovery & requirements
+  ${c.cyan}/dp-ux${c.reset}              UX principles & states
+  ${c.cyan}/dp-ui${c.reset}              Visual design & tokens
+  ${c.cyan}/dp-eng_review${c.reset} Code review & a11y
 
 ${c.bright}Workflow:${c.reset}
   Discovery → UX → ${c.yellow}Execute(wireframe)${c.reset} → UI → ${c.yellow}Execute(polished)${c.reset} → Review

@@ -1,13 +1,13 @@
 ---
 name: dp-start
-description: Entry point to the DP (Design Protocol) workflow. Asks what the user needs and routes them — a full end-to-end design project, a single deliverable (PRD, journey, roadmap, color, research, UX, UI, review, presentation) run standalone or tracked, or an existing project. Free-text descriptions get a proposed phase plan with recommended optional phases, each justified from the user's own words. Creates the .design/ directory with config, roadmap, requirements, and state when a project is started. Run `/dp:start full` to skip the wizard.
+description: Entry point to the DP (Design Protocol) workflow. Asks what the user needs and routes them — a full end-to-end design project, a single deliverable (PRD, journey, roadmap, color, research, UX, UI, review, presentation) run standalone or tracked, or an existing project. Free-text descriptions get a proposed phase plan with recommended optional phases, each justified from the user's own words. Creates the .design/ directory with config, roadmap, requirements, and state when a project is started. Run `/dp-start full` to skip the wizard.
 ---
 
-# /dp:start — Initialize Design Project
+# /dp-start — Initialize Design Project
 
 You are the front door to the DP (Design Protocol) workflow. Your job is to understand what the user actually needs and route them to the right starting point — a full end-to-end project, a single deliverable, or an existing project — rather than assuming everyone wants the whole workflow.
 
-**Escape hatch:** if the user runs `/dp:start full` (or says "just start the full workflow"), skip the wizard and go straight to Step 3 (full-workflow init).
+**Escape hatch:** if the user runs `/dp-start full` (or says "just start the full workflow"), skip the wizard and go straight to Step 3 (full-workflow init).
 
 ## Workflow
 
@@ -20,7 +20,7 @@ ls .design/config.json 2>/dev/null
 ```
 
 **If exists:** Warn user and ask if they want to:
-1. Continue existing project (show `/dp:progress`)
+1. Continue existing project (show `/dp-progress`)
 2. Archive and start fresh
 
 **If not exists:** Proceed to Step 2.
@@ -36,17 +36,17 @@ What are you here to do?
      Discovery → UX → UI → Review, plus any optional phases you choose
 
   2. Produce one specific deliverable
-     a. PRD / product spec ............ /dp:prd
-     b. Customer journey map .......... /dp:journey
-     c. UX roadmap .................... /dp:roadmap
-     d. Color system (OKLCH) .......... /dp:color
-     e. Research plan ................. /dp:research
-     f. UX review of existing UI ...... /dp:ux
-     g. Visual / UI design ............ /dp:ui
-     h. Code / accessibility review ... /dp:eng_review
-     i. Stakeholder presentation ...... /dp:storytell
+     a. PRD / product spec ............ /dp-prd
+     b. Customer journey map .......... /dp-journey
+     c. UX roadmap .................... /dp-roadmap
+     d. Color system (OKLCH) .......... /dp-color
+     e. Research plan ................. /dp-research
+     f. UX review of existing UI ...... /dp-ux
+     g. Visual / UI design ............ /dp-ui
+     h. Code / accessibility review ... /dp-eng_review
+     i. Stakeholder presentation ...... /dp-storytell
 
-  3. Continue or check an existing project      → /dp:progress
+  3. Continue or check an existing project      → /dp-progress
 
 Or just describe what you're trying to accomplish and I'll propose a plan.
 ```
@@ -56,10 +56,10 @@ Or just describe what you're trying to accomplish and I'll propose a plan.
 - **Choice 1 (full workflow)** → continue to Step 3. This is the default if the user is vague about scope or clearly wants to design a feature/product from scratch.
 - **Choice 2 (one deliverable)** → ask the one question that matters:
   > "Run this as a **standalone** deliverable (no project files created), or **track it in a project** (creates `.design/` so later phases can build on it)?"
-  - **Standalone** → do NOT create `.design/`. Invoke the mapped skill directly (it detects the absence of `.design/` and runs in standalone mode) and stop. Tell the user they can run `/dp:start` again anytime to set up a full project.
+  - **Standalone** → do NOT create `.design/`. Invoke the mapped skill directly (it detects the absence of `.design/` and runs in standalone mode) and stop. Tell the user they can run `/dp-start` again anytime to set up a full project.
   - **Track it in a project** → create the `.design/` structure (Steps 3–5), set `optional_phases.<that_phase>.enabled` to `true`, set `workflow.workflow_status` to `"ready"`, then hand off to the mapped skill/command.
-- **Choice 3 (existing project)** → run `/dp:progress` and stop.
-- **Free-text** → map the described need to the closest route above, state your recommendation and why, and confirm before proceeding (e.g. *"Sounds like a one-off color system — I'd run `/dp:color` standalone. Sound right?"*). When the need maps to the **full workflow**, don't stop at the route — propose a phase plan (next section).
+- **Choice 3 (existing project)** → run `/dp-progress` and stop.
+- **Free-text** → map the described need to the closest route above, state your recommendation and why, and confirm before proceeding (e.g. *"Sounds like a one-off color system — I'd run `/dp-color` standalone. Sound right?"*). When the need maps to the **full workflow**, don't stop at the route — propose a phase plan (next section).
 
 ### Free-Text: Propose a Phase Plan, Not Just a Route
 
@@ -85,7 +85,7 @@ Here's the plan I'd run for this:
                   └ you described a multi-step onboarding flow                             └ you mentioned presenting to leadership
 
   Not recommending: PRD, Roadmap, Color, Research — nothing in your description calls for them,
-  and you can add any of them later with their /dp: command.
+  and you can add any of them later with their /dp- command.
 
 Adjust anything, or shall I set it up?
 ```
@@ -146,7 +146,7 @@ ls IMPLEMENTATION.md docs/IMPLEMENTATION.md 2>/dev/null
    - **Storytelling** — stakeholder presentations
    Pick any, all, or none."
 
-Record which optional phases the user selected — they drive the `enabled` flags in Step 5. (If a design contract was found in #8 and the user wants a color system, note that `/dp:color` will audit/extend the contract's palette rather than invent one.)
+Record which optional phases the user selected — they drive the `enabled` flags in Step 5. (If a design contract was found in #8 and the user wants a color system, note that `/dp-color` will audit/extend the contract's palette rather than invent one.)
 
 ### Step 4: Create Directory Structure
 
@@ -217,8 +217,8 @@ Optional phases enabled: [list, or "none"]
 Design contract: [path, or "none — UI phase will create tokens from scratch"]
 
 Next Steps:
-  1. /dp:discuss — Capture any known context before discovery
-  2. /dp:discovery    — Start discovery interrogation
+  1. /dp-discuss — Capture any known context before discovery
+  2. /dp-discovery    — Start discovery interrogation
 
 Ready to begin discovery?
 ```
@@ -430,7 +430,7 @@ Discovery ──► UX ──► UI ──► Review
 ## Phase 1: Discovery
 
 **Goal:** Transform vague requirements into a bulletproof design brief
-**Skill:** `/dp:discovery`
+**Skill:** `/dp-discovery`
 
 **Success Criteria:**
 - [ ] Problem is clearly articulated
@@ -444,7 +444,7 @@ Discovery ──► UX ──► UI ──► Review
 ## Phase 2: UX
 
 **Goal:** Apply usability principles to create intuitive user flows and interactions
-**Skill:** `/dp:ux`
+**Skill:** `/dp-ux`
 
 **Success Criteria:**
 - [ ] User flow is complete end-to-end
@@ -457,7 +457,7 @@ Discovery ──► UX ──► UI ──► Review
 ## Phase 3: UI
 
 **Goal:** Apply visual design principles to create polished, professional interface specs
-**Skill:** `/dp:ui`
+**Skill:** `/dp-ui`
 
 **Success Criteria:**
 - [ ] Visual hierarchy is clear (squint test)
@@ -470,7 +470,7 @@ Discovery ──► UX ──► UI ──► Review
 ## Phase 4: Review
 
 **Goal:** Audit implementation for quality, accessibility, and spec alignment
-**Skill:** `/dp:eng_review`
+**Skill:** `/dp-eng_review`
 
 **Success Criteria:**
 - [ ] No critical accessibility issues
@@ -603,12 +603,12 @@ Progress: [░░░░░░░░░░] 0%
 
 ## Quick Commands
 
-- `/dp:progress` — View this state summary
-- `/dp:execute` — Generate implementation
-- `/dp:discuss` — Capture decisions before running a phase
-- `/dp:skip` — Skip current phase
-- `/dp:back` — Go back to previous phase
-- `/dp:verify` — Check deliverables
+- `/dp-progress` — View this state summary
+- `/dp-execute` — Generate implementation
+- `/dp-discuss` — Capture decisions before running a phase
+- `/dp-skip` — Skip current phase
+- `/dp-back` — Go back to previous phase
+- `/dp-verify` — Check deliverables
 ```
 
 ## State Validation
@@ -649,8 +649,8 @@ If validation fails, fix the issue immediately before showing the success messag
 
 | | |
 |---|---|
-| **This command** | `/dp:start` — Route the intent / initialize design project |
-| **Skip the wizard** | `/dp:start full` — jump straight to full-workflow init |
-| **Next step (full)** | `/dp:discuss` — Capture known context, then `/dp:discovery` — Start discovery |
-| **Next step (deliverable)** | The mapped skill — e.g. `/dp:color`, `/dp:prd`, `/dp:journey` |
-| **Check status** | `/dp:progress` — View workflow status |
+| **This command** | `/dp-start` — Route the intent / initialize design project |
+| **Skip the wizard** | `/dp-start full` — jump straight to full-workflow init |
+| **Next step (full)** | `/dp-discuss` — Capture known context, then `/dp-discovery` — Start discovery |
+| **Next step (deliverable)** | The mapped skill — e.g. `/dp-color`, `/dp-prd`, `/dp-journey` |
+| **Check status** | `/dp-progress` — View workflow status |

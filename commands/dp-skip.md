@@ -3,7 +3,7 @@ name: dp-skip
 description: Skip the current DP workflow phase and move to the next one. Use when a phase is not needed or already addressed elsewhere.
 ---
 
-# /dp:skip — Skip Current Phase
+# /dp-skip — Skip Current Phase
 
 You are skipping the current phase in the DP workflow. This moves to the next phase without running the current phase's skill.
 
@@ -41,11 +41,11 @@ This phase would normally produce: [output file]
 Skipping means:
 • No [output] will be generated
 • Next phase won't have this context
-• /dp:verify may flag missing artifacts
+• /dp-verify may flag missing artifacts
 
 Are you sure? (y/n)
 
-If you want to provide minimal context instead, use /dp:discuss first.
+If you want to provide minimal context instead, use /dp-discuss first.
 ```
 
 ### Step 4: Handle Skip Options
@@ -84,7 +84,7 @@ New Position:
   Progress: [████░░░░░░] [X]%
 
 Next: Run /[next-skill] to continue
-      Or /dp:back to return to [Phase Name]
+      Or /dp-back to return to [Phase Name]
 ```
 
 ### Step 5: Edge Cases
@@ -102,7 +102,7 @@ Discovery establishes:
 Without discovery, subsequent phases lack critical context.
 
 Alternatives:
-1. /dp:discuss — Provide minimal context without full interrogation
+1. /dp-discuss — Provide minimal context without full interrogation
 2. Paste existing brief — If you have a design brief, share it and I'll extract context
 
 Still skip? (y/n)
@@ -117,7 +117,7 @@ Skipping Review means:
 
 This is only recommended if:
 • Code hasn't been implemented yet
-• You'll run /dp:eng_review later
+• You'll run /dp-eng_review later
 
 Skip anyway? (y/n)
 ```
@@ -127,8 +127,8 @@ Skip anyway? (y/n)
 You're on the last phase (Review).
 
 Options:
-• Run /dp:eng_review to complete the workflow
-• Run /dp:verify to check deliverables
+• Run /dp-eng_review to complete the workflow
+• Run /dp-verify to check deliverables
 • Consider the workflow complete without formal review
 ```
 
@@ -138,10 +138,10 @@ If user tries to skip all phases, warn that this defeats the purpose:
 ⚠️ All phases would be skipped.
 
 If you don't need the DP workflow, run skills standalone instead:
-• /dp:discovery — Discovery
-• /dp:ux — Usability
-• /dp:ui — Visual design
-• /dp:eng_review — Code review
+• /dp-discovery — Discovery
+• /dp-ux — Usability
+• /dp-ui — Visual design
+• /dp-eng_review — Code review
 
 These work without the workflow infrastructure.
 ```
@@ -169,7 +169,7 @@ These work without the workflow infrastructure.
 ## Recovery
 
 To undo a skip:
-1. `/dp:back` returns to the skipped phase
+1. `/dp-back` returns to the skipped phase
 2. Running the phase skill will generate the output
 3. Phase status changes from "skipped" to "completed"
 
@@ -179,8 +179,8 @@ To undo a skip:
 
 | | |
 |---|---|
-| **This command** | `/dp:skip` — Skip current phase |
+| **This command** | `/dp-skip` — Skip current phase |
 | **Use when** | Phase output already exists or isn't needed |
 | **Advances to** | The next phase in sequence |
-| **Undo with** | `/dp:back` — Return to the skipped phase |
-| **Related** | `/dp:progress` — See current phase and what was skipped |
+| **Undo with** | `/dp-back` — Return to the skipped phase |
+| **Related** | `/dp-progress` — See current phase and what was skipped |

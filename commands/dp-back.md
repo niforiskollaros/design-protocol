@@ -3,7 +3,7 @@ name: dp-back
 description: Go back to a previous DP workflow phase. Use to revisit decisions, update context, or re-run a phase with new information.
 ---
 
-# /dp:back — Return to Previous Phase
+# /dp-back — Return to Previous Phase
 
 You are navigating back in the DP workflow. This allows revisiting earlier phases to update or refine design work.
 
@@ -51,8 +51,8 @@ Which phase? (1-[N-1] or cancel)
 You're on Phase 1 (Discovery) — can't go back further.
 
 Options:
-• Run /dp:discovery to start/redo discovery
-• Run /dp:progress to see status
+• Run /dp-discovery to start/redo discovery
+• Run /dp-progress to see status
 ```
 
 ### Step 4: Handle Navigation
@@ -98,7 +98,7 @@ Current Position:
 Note: Phases [X+1] through [N] may need updates after you modify this phase.
 
 Next: Run /[skill] to redo this phase
-      Or /dp:discuss to capture new context first
+      Or /dp-discuss to capture new context first
 ```
 
 ### Step 5: Provide Context
@@ -219,8 +219,8 @@ When going back, preserve history:
 
 | | |
 |---|---|
-| **This command** | `/dp:back` — Return to previous phase |
+| **This command** | `/dp-back` — Return to previous phase |
 | **Use when** | New information invalidates earlier decisions |
 | **Returns to** | The previous phase (or a specific phase if specified) |
 | **Then run** | The phase skill for that phase to redo it |
-| **Related** | `/dp:skip` — Skip forward if redo isn't needed after all |
+| **Related** | `/dp-skip` — Skip forward if redo isn't needed after all |
